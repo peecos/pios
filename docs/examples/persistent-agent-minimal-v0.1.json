@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1",
+  "agent_id": "example:agent-001",
+  "owner_ref": "example:owner",
+  "revision": "1",
+  "canonical_source_ref": "example:profile-001",
+  "purpose": "Provide research and evidence synthesis across the owner's work.",
+  "adoption_state": "recognized",
+  "operation_state": "disabled"
+}

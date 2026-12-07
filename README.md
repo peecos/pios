@@ -91,6 +91,7 @@ current Core compatibility or deployment claims:
 - [Cognitive Memory, Source Discovery, and Derived Representations v0.1](docs/cognitive-memory-source-discovery-and-derived-representations-v0.1.md)
 - [PIOS Portability Package v0.1](docs/pios-portability-package-v0.1.md)
 - [Operating Document Authority and Recovery v0.1](docs/operating-document-authority-and-recovery-v0.1.md)
+- [Persistent Agent Profile v0.1](docs/persistent-agent-profile-v0.1.md)
 - [Proposed Apple-Local and Mixed-Device Profile v0.1](docs/apple-local-and-mixed-device-profile-v0.1.md)
 - [Ecosystem Participation and Project Catalog v0.1](docs/ecosystem-participation-and-project-catalog-v0.1.md)
 
@@ -111,6 +112,13 @@ or that an owner's current documentation has moved into Core. Agent runtime
 copies do not replace their declared sources; document-edit permission does not
 grant policy-activation authority. Application recovery and response-loss
 examples live in the portability and integration companions, respectively.
+
+The persistent-agent profile separates durable identity, reusable professional
+roles, accountable assignments, runtime sessions and outward presentation.
+It supports flat owner-facing peers and optional named personas. Its reference
+schema is a draft implementation aid, not a mandatory Core wire format or proof
+of an activated roster. Personal names, runtime bindings and work associations
+belong to each owner's governed implementation records.
 
 Named deployment-neutral product profile:
 
@@ -149,6 +157,14 @@ without network access or a deployed Core:
 ```sh
 python3 -B -m unittest discover -s tests -v
 ```
+
+The agent reference-schema tests use the optional Python `jsonschema` package
+with Draft 2020-12 and date-time format support (`jsonschema[format]`). If the
+package is absent, those tests are explicitly skipped and the documentation
+checks still run; missing date-time support is reported as an error. For a schema change,
+run the suite in an environment with that dependency and confirm no schema tests
+were skipped. Validation covers examples and invalid state/provenance cases;
+it does not establish live agent behavior or effective grants.
 
 ## Open by Design
 

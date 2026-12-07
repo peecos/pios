@@ -3859,9 +3859,11 @@ decay_policy: reduce_confidence_without_recent_evidence</code></pre>
           <p>Agents are not external tools bolted onto the data store. In the Core Self model, trusted AI agents are part of the person's inner circle and operate from Core as their source of context and truth. Cotton adds an important rule: agents themselves are information and must be documented, governed, versioned, and retrievable like other important system entities.</p>
           <p>Distinguish <strong>PIOS-native agents</strong> implementing intake, organization, knowledge maintenance, retrieval, or system orchestration from <strong>independent assistants</strong> that use PIOS for their own tasks. The former normally run within the Solo service package; the latter normally run outside it. Shared runtimes and replaceable model resources do not erase this distinction. Trust-circle membership describes access, not product membership or physical placement, and neither native status nor colocation grants unrestricted authority.</p>
 
-          <h3>17.1 Agents as First-Class Information</h3>
+          <h3 id="persistent-agent-identity">17.1 Agents as First-Class Information</h3>
           <p>Each persistent agent should have an explicit profile that is human-visible, agent-readable, and operationally connected to the files and runtime settings that define the agent. The profile should include purpose, role, responsibilities, skills, permissions, memory scope, source access, operating instructions, current state, and evolution history.</p>
-          <p>Agent profiles may be represented through standard Markdown-style files such as <code>AGENTS.md</code>, <code>agent.md</code>, <code>memory.md</code>, <code>skills.md</code>, and implementation-specific runtime documents. Core should preserve the canonical profile and let the Coordinator Agent synchronize deployment-specific copies.</p>
+          <p>A <strong>persistent agent</strong> has a stable identity independent of its current name, project, model, harness, session or machine. <strong>Named Agent</strong> is an optional owner-facing convention for presenting that identity through a distinctive name and, optionally, a persona. Human or pet-style names are presentation choices; background services and temporary workers need not have them. A professional role is reusable: several persistent agents may share a profession, and one agent may cover several roles. A project or session label does not by itself establish a persistent identity.</p>
+          <p>Keep persistent identity and profile, reusable role, accountable operational assignment, execution instance, work or operation, and outward representation distinct. A recognized definition may exist before adoption; adoption, enabled operation and currently observed runtime state are separate. A profile change does not establish a live binding or successful execution. The <a href="docs/persistent-agent-profile-v0.1.md">Persistent Agent Profile v0.1</a> provides a draft field model and extensible reference schema, without adding a mandatory Core API, export format or compatibility requirement.</p>
+          <p>Agent profiles may be represented through standard Markdown-style files such as <code>AGENTS.md</code>, <code>agent.md</code>, <code>memory.md</code>, <code>skills.md</code>, and implementation-specific runtime documents. Core should preserve an adopted canonical profile and support authorized synchronization of deployment-specific copies. Until adoption, retain each document's declared source authority; a runtime copy or profile reference does not silently supersede a Git-owned or official source.</p>
           <p>Runtime instruction files are governed system artifacts, not hidden local preferences. Files such as <code>AGENTS.md</code>, tool-specific instruction files, skills, memory files, MCP configuration, bridge configuration, and agent runtime policy should have canonical source copies, deployment targets, sync status, owner-readable explanation, version history, and rollback path.</p>
 
           <h3>17.2 Workflow Packages and Runs</h3>
@@ -3898,7 +3900,7 @@ decay_policy: reduce_confidence_without_recent_evidence</code></pre>
             </tbody>
           </table>
 
-          <h3>17.3 Owner-Facing Agent Profile Surface</h3>
+          <h3 id="agent-profile-surface">17.3 Owner-Facing Agent Profile Surface</h3>
           <p>Agent profiles should have an owner-facing HTML/UI representation, not only hidden runtime files. The owner should be able to inspect and manually edit profile fields while Core preserves the underlying canonical Markdown or structured source.</p>
           <table>
             <thead>
@@ -3910,7 +3912,7 @@ decay_policy: reduce_confidence_without_recent_evidence</code></pre>
             <tbody>
               <tr>
                 <td>Profile view</td>
-                <td>Show purpose, role, responsibilities, skills, permissions, memory scope, source access, current state, and active runtime targets.</td>
+                <td>Show stable identity, purpose, roles, responsibilities, expertise, skills, permissions, memory scope, source access, adoption and operation state, and timestamped runtime observations. Distinguish typical tools and preferred location from actual execution bindings.</td>
               </tr>
               <tr>
                 <td>Editable fields</td>
@@ -3930,51 +3932,39 @@ decay_policy: reduce_confidence_without_recent_evidence</code></pre>
               </tr>
             </tbody>
           </table>
+          <p>Profiles may also describe horizontal or vertical responsibility, multiple life-domain relationships, owner-facing or background visibility, intended lifespan, interaction modes, optional personality, objectives and outcome evidence. These are independent dimensions. Voice is an interface capability, not a profession or a separate identity by default. Personality supports recognition and interaction style; it does not establish expertise, authority, factual biography or competence. Life domains are relevance lenses, not exclusive departments or access grants.</p>
 
-          <h3>17.4 Core Agent Layers</h3>
-          <div class="diagram">Core Self
-    |
-    v
-Main Agent
-    |
-    v
-Coordinator Agent
-    |
-    v
-Orchestrator Agent
-    |
-    +-- Information Architect Agents
-    |     +-- Organizer / Inbox Agent
-    |     +-- Enrichment Agent
-    |     +-- Knowledge Maintenance Agent
-    |     +-- Pattern Agent
-    |     +-- Retrieval Agent
-    |
-    +-- Reflection and Planning Agents
-    |     +-- Reflector Agent
-    |     +-- Time Planner Agent
-    |
-    +-- Responsibility Agents
-    |     +-- Developer Agent
-    |     +-- Designer Agent
-    |     +-- Researcher Agent
-    |     +-- Strategist Agent
-    |     +-- Writer Agent
-    |
-    +-- Temporary Worker Agents</div>
+          <h3 id="agent-responsibilities-and-runtime-composition">17.4 Agent Responsibilities and Runtime Composition</h3>
+          <p>PIOS supports a flat roster of directly accessible owner-facing peers. Coordinator, assistant, architect and orchestrator describe responsibilities; a label alone grants no authority over another identity. Coordination authority comes from an attributable owner mandate. A Main Agent may provide a primary relationship without becoming a mandatory gateway for every interaction. Technical delegation trees can organize bounded execution without creating a standing reporting hierarchy among persistent peers.</p>
+          <div class="diagram">Owner / Core Self: authority, governed context and shared History
+    &lt;--&gt; Primary assistant (optional)
+    &lt;--&gt; Professional and expertise peers
+    &lt;--&gt; Coordination and background responsibilities
 
-          <h3>17.5 Permanent Agent Responsibilities</h3>
+Each adopted persistent identity
+    --&gt; one accountable operational assignment when enabled
+             --&gt; one execution instance, or a coordinated team
+                     --&gt; scoped work and temporary workers
+
+Responsibility labels do not create peer authority or access grants.</div>
+          <p id="agent-accountability-and-continuity">An enabled position has one accountable operational assignment, which may be fulfilled by one runtime or an explicitly coordinated team across several machines. Record the accountable party, mandate, team membership and scoped execution responsibility; shared work and writer ownership cannot be ambiguous. One position may hold many work assignments. Preserve work and operation identities, pending state and unknown outcomes across concurrency or handoff; changing a session is not permission to repeat an operation whose result is uncertain.</p>
+          <p>Interaction contracts may support advising and thinking, direct execution, or coordinated execution through delegates. An advisory mode can research and produce artifacts within its scope without thereby authorizing delegated execution or external action. A coordinating mode may keep the owner conversation available while other runtimes work, but requires verified implementation support. Product-specific labels and voice settings map to these contracts; they do not define a required application or authority model.</p>
+          <p>Continuity should reuse existing governed Updates and History, their source references and coverage positions, then inspect newer work since that coverage. Reported work and owner acknowledgement remain distinct. Avoid a second accumulating per-agent narrative. Historical work may be associated with a newly defined identity for context, portfolio relevance or stewardship through source-linked, reversible associations. Preserve the original actors, sessions, providers, timestamps and operation identities; later association is not evidence that the new identity performed the work.</p>
+          <p>In a personal ecosystem, relevant shared context can support several trusted agents without imposing corporate departmental silos. Expertise and relevance boundaries are soft lenses; grants, credentials, provider disclosure, audience visibility, organizational duties and scoped writer ownership remain real boundaries. The <a href="#circle-context-and-disclosure">Circle disclosure rules</a> and <a href="docs/integration-interoperability-and-governance-v0.1.md#controlled-disclosure-profile">controlled-disclosure profile</a> continue to govern private, privately shared and public information. Profile membership does not authorize every runtime or provider to receive every source.</p>
+
+          <h3 id="agent-responsibility-patterns">17.5 Reusable Agent Responsibility Patterns</h3>
+          <p>The following are responsibility patterns, not a required staffing list. An implementation may combine patterns, recognize additional professions and expert perspectives, or activate several separately identified agents in one profession when workload, specialization or continuity warrants it. Recognized roles and profiles may outnumber enabled agents. Review coverage, quality, time to useful outcome and coordination cost before expanding the active roster.</p>
           <table>
             <thead>
               <tr>
-                <th>Agent</th>
+                <th>Responsibility pattern</th>
                 <th>Responsibility</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>Coordinator Agent</td>
-                <td>Owns system self-knowledge: agent definitions, roles, skills, configurations, sync between Core and operational runtime files such as AGENTS.md, skill files, tool-specific instruction files, and deployment-specific copies.</td>
+                <td>Maintains system self-knowledge within an owner mandate: agent definitions, roles, skills, configurations, sync between Core and operational runtime files such as AGENTS.md, skill files, tool-specific instruction files, and deployment-specific copies.</td>
               </tr>
               <tr>
                 <td>Main Agent</td>
@@ -3982,7 +3972,7 @@ Orchestrator Agent
               </tr>
               <tr>
                 <td>Orchestrator Agent</td>
-                <td>Manages task flow: decomposes complex work, assigns agents, monitors dependencies, handles failures, and collects results.</td>
+                <td>Coordinates authorized task flow: decomposes complex work, proposes or makes assignments within its mandate, monitors dependencies, handles failures, and collects results.</td>
               </tr>
               <tr>
                 <td>Organizer / Inbox Agent</td>
@@ -4014,7 +4004,7 @@ Orchestrator Agent
               </tr>
               <tr>
                 <td>Responsibility Agents</td>
-                <td>Represent how the owner mentally divides work: developer, designer, researcher, strategist, writer, and similar roles.</td>
+                <td>Represent professional functions and expert perspectives: development, design, research, strategy, writing, brand, go-to-market, marketing, sales and other relevant expertise. Each can be a recognized role, a separately named peer or a responsibility combined with others.</td>
               </tr>
               <tr>
                 <td>Worker Agents</td>
@@ -4050,6 +4040,7 @@ Orchestrator Agent
             <li><strong>Source Promotion Governance Skill:</strong> move source material through parked, analyzed, mapped, enriched, and History-included stages without bulk-promoting raw imports into owner-facing truth.</li>
             <li><strong>Owner Visibility Governance Skill:</strong> decide when a change remains internal, becomes a curated owner-facing view, becomes notable, needs proactive attention, or requires explicit approval.</li>
           </ol>
+          <p>Skill availability is not evidence of use or competence. When measuring skill use, distinguish discovery, installation, availability, loading, application and accepted outcomes. Record evidence sources, observation period, coverage gaps and deduplication method; a mention or load is not a completed use. Typical skills and tools are routing hints, not exclusive access lists. Optional objectives, key results and quality or service measures should trace to owner outcomes rather than reward raw activity counts.</p>
 
           <h3>17.7 Agent Work Methodology</h3>
           <p>Agents should use a plan-first method for complex work. A lightweight fix does not need ceremony, but changes that touch shared systems, APIs, data integrity, security, multi-agent behavior, source ingestion, owner-facing surfaces, or multiple components should begin with an explicit implementation plan.</p>
@@ -5367,7 +5358,7 @@ originals/documents/business-plan/version-003/business-plan.md</code></pre>
 
           <h3>23.5 Agent System and Circle Integration</h3>
           <ul>
-            <li>Define Main, Coordinator, Orchestrator, Organizer / Inbox, Enrichment, Knowledge Maintenance, Pattern, Retrieval, Reflector, Time Planner, Responsibility, and Worker agent definitions in Core. Information Architect may remain a grouping label for the Organizer, Enrichment, Knowledge Maintenance, Pattern, and Retrieval agents rather than a separate required agent.</li>
+            <li>Recognize the agent responsibility patterns needed by the owner and define the selected persistent identities in Core through explicit adoption. Combine or specialize patterns as useful; no fixed roster or hierarchy is required. Keep temporary workers, runtime bindings and current work assignments distinct from persistent profiles. Information Architect may remain a grouping label rather than a separate required agent.</li>
             <li>Implement Coordinator sync from Core to runtime AGENTS.md/skill files.</li>
             <li>Treat runtime instruction files, skills, memory files, and MCP/tool configuration as governed system artifacts with canonical source copies and deployment sync state.</li>
             <li>Give the Time Planner Agent access to the Dynamic Scheduling Model, Personal Operating Context, goals, targets, projects, Work Starters, tasks, calendar context, available windows, and completion history.</li>

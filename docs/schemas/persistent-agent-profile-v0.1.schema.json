@@ -1,0 +1,896 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pios:reference:persistent-agent-profile:0.1",
+  "title": "PIOS Persistent Agent Profile v0.1 (draft reference)",
+  "description": "Optional reference representation; structural validation does not prove adoption, effective authority, current execution, reference resolution or Core compatibility.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "agent_id": {
+      "$ref": "#/$defs/text",
+      "description": "Stable identity; not derived from a mutable name, project, session or host."
+    },
+    "owner_ref": {
+      "$ref": "#/$defs/text"
+    },
+    "revision": {
+      "$ref": "#/$defs/text"
+    },
+    "canonical_source_ref": {
+      "$ref": "#/$defs/text"
+    },
+    "purpose": {
+      "$ref": "#/$defs/text"
+    },
+    "adoption_state": {
+      "type": "string",
+      "enum": [
+        "recognized",
+        "adopted",
+        "retired"
+      ]
+    },
+    "operation_state": {
+      "type": "string",
+      "enum": [
+        "disabled",
+        "enabled",
+        "paused"
+      ]
+    },
+    "presentation": {
+      "$ref": "#/$defs/presentation"
+    },
+    "responsibility": {
+      "type": "object",
+      "properties": {
+        "role_refs": {
+          "$ref": "#/$defs/references"
+        },
+        "orientation": {
+          "type": "string",
+          "enum": [
+            "horizontal",
+            "vertical",
+            "mixed",
+            "unspecified"
+          ]
+        },
+        "expertise_refs": {
+          "$ref": "#/$defs/references"
+        },
+        "duties": {
+          "$ref": "#/$defs/references"
+        },
+        "deliverables": {
+          "$ref": "#/$defs/references"
+        },
+        "collaboration_refs": {
+          "$ref": "#/$defs/references"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "life_domain_refs": {
+      "$ref": "#/$defs/references"
+    },
+    "visibility": {
+      "type": "string",
+      "enum": [
+        "owner_facing",
+        "background",
+        "mixed"
+      ]
+    },
+    "contact_pattern": {
+      "type": "string",
+      "enum": [
+        "frequent",
+        "on_demand",
+        "exception_only"
+      ]
+    },
+    "lifespan": {
+      "type": "string",
+      "enum": [
+        "continuing",
+        "fixed_term"
+      ]
+    },
+    "planned_end_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "interaction_modes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "advisory",
+          "direct_execution",
+          "coordinated_execution"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "text",
+          "voice",
+          "visual",
+          "api"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/skill"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "typical_tool_refs": {
+      "$ref": "#/$defs/references"
+    },
+    "skill_usage_evidence_refs": {
+      "$ref": "#/$defs/references"
+    },
+    "deployment": {
+      "type": "object",
+      "properties": {
+        "system_role": {
+          "type": "string",
+          "enum": [
+            "pios_native",
+            "independent_consumer",
+            "unspecified"
+          ]
+        },
+        "preferred_location_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "capability_evidence_refs": {
+          "$ref": "#/$defs/references"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "accountability": {
+      "$ref": "#/$defs/accountability"
+    },
+    "assignment_history_refs": {
+      "$ref": "#/$defs/references"
+    },
+    "runtime_observation": {
+      "$ref": "#/$defs/observation"
+    },
+    "execution_bindings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/execution_binding"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "governance": {
+      "type": "object",
+      "properties": {
+        "policy_refs": {
+          "$ref": "#/$defs/references"
+        },
+        "effective_grant_evidence_refs": {
+          "$ref": "#/$defs/references"
+        },
+        "memory_scope_refs": {
+          "$ref": "#/$defs/references"
+        },
+        "source_scope_refs": {
+          "$ref": "#/$defs/references"
+        },
+        "outward_identity_policy_refs": {
+          "$ref": "#/$defs/references"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "runtime_documents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/runtime_document"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "continuity": {
+      "type": "object",
+      "properties": {
+        "history_refs": {
+          "$ref": "#/$defs/references"
+        },
+        "update_refs": {
+          "$ref": "#/$defs/references"
+        },
+        "coverage_cursors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/coverage_cursor"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "open_work_refs": {
+          "$ref": "#/$defs/references"
+        },
+        "pending_operation_refs": {
+          "$ref": "#/$defs/references"
+        },
+        "acknowledgement_refs": {
+          "$ref": "#/$defs/references"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "work_associations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/work_association"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "outcomes": {
+      "type": "object",
+      "properties": {
+        "objective_refs": {
+          "$ref": "#/$defs/references"
+        },
+        "key_result_refs": {
+          "$ref": "#/$defs/references"
+        },
+        "metric_refs": {
+          "$ref": "#/$defs/references"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/references"
+        },
+        "next_review_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "extensions": {
+      "$ref": "#/$defs/extensions"
+    }
+  },
+  "required": [
+    "schema_version",
+    "agent_id",
+    "owner_ref",
+    "revision",
+    "canonical_source_ref",
+    "purpose",
+    "adoption_state",
+    "operation_state"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "adoption_state": {
+            "enum": [
+              "recognized",
+              "retired"
+            ]
+          }
+        },
+        "required": [
+          "adoption_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "operation_state": {
+            "const": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "adoption_state": {
+            "enum": [
+              "adopted"
+            ]
+          }
+        },
+        "required": [
+          "adoption_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "provenance"
+        ],
+        "properties": {
+          "provenance": {
+            "required": [
+              "adoption_decision_ref"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "adoption_state": {
+            "enum": [
+              "retired"
+            ]
+          }
+        },
+        "required": [
+          "adoption_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "provenance"
+        ],
+        "properties": {
+          "provenance": {
+            "required": [
+              "retirement_decision_ref"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_state": {
+            "enum": [
+              "enabled"
+            ]
+          }
+        },
+        "required": [
+          "operation_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "accountability"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lifespan": {
+            "enum": [
+              "fixed_term"
+            ]
+          }
+        },
+        "required": [
+          "lifespan"
+        ]
+      },
+      "then": {
+        "required": [
+          "planned_end_at"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "extensions": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z][a-z0-9.-]*:[A-Za-z0-9_.-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "observation": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "idle",
+            "running",
+            "degraded",
+            "stopped"
+          ]
+        },
+        "observed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "coverage_ref": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "state",
+        "observed_at",
+        "evidence_ref"
+      ],
+      "additionalProperties": false
+    },
+    "member": {
+      "type": "object",
+      "properties": {
+        "execution_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "responsibility": {
+          "$ref": "#/$defs/text"
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "writer_assignment_refs": {
+          "$ref": "#/$defs/references"
+        }
+      },
+      "required": [
+        "execution_ref",
+        "responsibility",
+        "scope_ref"
+      ],
+      "additionalProperties": false
+    },
+    "accountability": {
+      "type": "object",
+      "properties": {
+        "assignment_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "accountable_party_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "mandate_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "composition": {
+          "type": "string",
+          "enum": [
+            "single_runtime",
+            "coordinated_team"
+          ]
+        },
+        "coordination_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/member"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "assignment_ref",
+        "accountable_party_ref",
+        "mandate_ref",
+        "scope_ref",
+        "composition",
+        "members"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "composition": {
+                "enum": [
+                  "coordinated_team"
+                ]
+              }
+            },
+            "required": [
+              "composition"
+            ]
+          },
+          "then": {
+            "required": [
+              "coordination_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "composition": {
+                "enum": [
+                  "single_runtime"
+                ]
+              }
+            },
+            "required": [
+              "composition"
+            ]
+          },
+          "then": {
+            "properties": {
+              "members": {
+                "maxItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "execution_binding": {
+      "type": "object",
+      "properties": {
+        "execution_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "assignment_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "runtime_id": {
+          "$ref": "#/$defs/text"
+        },
+        "session_id": {
+          "$ref": "#/$defs/text"
+        },
+        "harness": {
+          "$ref": "#/$defs/text"
+        },
+        "host_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "provider": {
+          "$ref": "#/$defs/text"
+        },
+        "model": {
+          "$ref": "#/$defs/text"
+        },
+        "started_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "ended_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "observation": {
+          "$ref": "#/$defs/observation"
+        }
+      },
+      "required": [
+        "execution_ref",
+        "assignment_ref",
+        "runtime_id",
+        "harness",
+        "host_ref",
+        "observation"
+      ],
+      "additionalProperties": false
+    },
+    "skill": {
+      "type": "object",
+      "properties": {
+        "skill_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "emphasis": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "supporting"
+          ]
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/references"
+        }
+      },
+      "required": [
+        "skill_ref"
+      ],
+      "additionalProperties": false
+    },
+    "runtime_copy": {
+      "type": "object",
+      "properties": {
+        "target_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "source_revision": {
+          "$ref": "#/$defs/text"
+        },
+        "sync_state": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "current",
+            "pending",
+            "failed",
+            "intentionally_different"
+          ]
+        },
+        "observed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "target_ref",
+        "source_revision",
+        "sync_state",
+        "observed_at",
+        "evidence_ref"
+      ],
+      "additionalProperties": false
+    },
+    "runtime_document": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "AGENTS.md",
+            "agent.md",
+            "CLAUDE.md",
+            "memory.md",
+            "skill",
+            "configuration",
+            "other"
+          ]
+        },
+        "source_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "source_revision": {
+          "$ref": "#/$defs/text"
+        },
+        "runtime_copies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/runtime_copy"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "source_ref"
+      ],
+      "additionalProperties": false
+    },
+    "coverage_cursor": {
+      "type": "object",
+      "properties": {
+        "source_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "position": {
+          "$ref": "#/$defs/text"
+        },
+        "covered_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "source_ref",
+        "position",
+        "covered_at",
+        "evidence_ref"
+      ],
+      "additionalProperties": false
+    },
+    "work_association": {
+      "type": "object",
+      "properties": {
+        "work_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "context_relevance",
+            "portfolio_relevance",
+            "current_stewardship"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "accepted",
+            "rejected",
+            "revoked"
+          ]
+        },
+        "source_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "original_execution_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "decision_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "associated_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "work_ref",
+        "relation",
+        "state",
+        "source_ref",
+        "original_execution_ref",
+        "evidence_ref",
+        "associated_at"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "accepted",
+                  "rejected",
+                  "revoked"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "decision_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "presentation": {
+      "type": "object",
+      "properties": {
+        "display_name": {
+          "$ref": "#/$defs/text"
+        },
+        "name_state": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "accepted"
+          ]
+        },
+        "name_decision_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "aliases": {
+          "$ref": "#/$defs/references"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "asset_refs": {
+          "$ref": "#/$defs/references"
+        },
+        "personality": {
+          "$ref": "#/$defs/text"
+        },
+        "style_refs": {
+          "$ref": "#/$defs/references"
+        }
+      },
+      "required": [
+        "display_name",
+        "name_state"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "name_state": {
+                "enum": [
+                  "accepted"
+                ]
+              }
+            },
+            "required": [
+              "name_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "name_decision_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "modified_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "modified_by_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "change_reason": {
+          "$ref": "#/$defs/text"
+        },
+        "previous_revision_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "adoption_decision_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "retirement_decision_ref": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+}
