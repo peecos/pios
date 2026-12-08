@@ -1,5 +1,7 @@
 # PIOS 2.0
 
+[Dedicated product website](https://peecos.github.io/pios/) · [peecos umbrella](https://www.peecos.org/) · [Technical master](https://peecos.github.io/pios/master.html)
+
 PIOS is the Personal Information Operating System framework: an open reference
 model for owner-controlled personal information infrastructure.
 
