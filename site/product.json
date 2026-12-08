@@ -1,0 +1,103 @@
+{
+  "repo": "pios",
+  "name": "PIOS",
+  "technical_name": "Personal Information Operating System",
+  "kind": "The shared framework",
+  "headline": "Your information.\nYour foundation.",
+  "lead": "Personal computing, built around the person.",
+  "description": "An open framework for preserving personal information, connecting its meaning and governing how agents and applications use it.",
+  "status": "PIOS 2.0 framework",
+  "status_detail": "Open master documentation, shared contracts and implementation paths. Availability is declared separately by each implementation.",
+  "primary_label": "Read the master",
+  "primary_url": "master.html",
+  "secondary_label": "Explore implementations",
+  "secondary_url": "#product-family",
+  "purpose": "Keep the information. Evolve the tools.",
+  "purpose_body": "PIOS gives personal information a durable home and an explicit source of authority. Agents, applications and interfaces can change while sources, context, history and owner control remain coherent.",
+  "diagram_title": "A shared operating foundation.",
+  "diagram": [
+    [
+      "01",
+      "Owner interfaces",
+      "Capture, understand and direct."
+    ],
+    [
+      "02",
+      "Native capabilities",
+      "Processing, knowledge, retrieval and History."
+    ],
+    [
+      "03",
+      "Core",
+      "Preserved information and governed authority."
+    ]
+  ],
+  "diagram_note": "System membership, Core authority and physical hosting are distinct design choices.",
+  "features": [
+    [
+      "Preserved sources",
+      "Keep originals and provenance so derived views remain explainable and recoverable."
+    ],
+    [
+      "Connected context",
+      "Bring information into useful relationships without confusing a generated interpretation with its source."
+    ],
+    [
+      "Owner authority",
+      "Make access, actions and adoption explicit across people, agents and applications."
+    ],
+    [
+      "Usable continuity",
+      "Retain history and work identities across changing sessions, tools and implementations."
+    ],
+    [
+      "Portable by design",
+      "Use documented contracts and reconstruction paths to preserve information independently of a particular runtime."
+    ],
+    [
+      "Open implementation paths",
+      "Explore Solo Liquid, a Core template or an independently operated hosted implementation."
+    ]
+  ],
+  "steps": [
+    [
+      "Understand the framework",
+      "Read the master and the boundaries between Core, native services and independent applications."
+    ],
+    [
+      "Choose a realization",
+      "Select the deployment or product whose published scope fits your needs."
+    ],
+    [
+      "Check its actual evidence",
+      "Use that implementation’s release, compatibility and acceptance records."
+    ]
+  ],
+  "resources": [
+    [
+      "Core distribution and compatibility",
+      "docs/core-distribution-and-compatibility-spec-v0.1.md"
+    ],
+    [
+      "Hosting and deployment boundaries",
+      "docs/hosting-core-boundaries-and-portability-principles-v0.1.md"
+    ],
+    [
+      "Open ecosystem participation",
+      "docs/ecosystem-participation-and-project-catalog-v0.1.md"
+    ]
+  ],
+  "faqs": [
+    [
+      "Does the framework provide a hosted account?",
+      "The framework defines the system and public implementation paths. Hosted accounts and support are supplied separately by their operators."
+    ],
+    [
+      "How does PIOS relate to peecos?",
+      "peecos is the umbrella initiative. PIOS is its personal-information framework, with individual repositories owning their products, templates and source material."
+    ]
+  ],
+  "site_url": "https://peecos.github.io/pios/",
+  "source_url": "https://github.com/peecos/pios",
+  "master": "index.html"
+}
