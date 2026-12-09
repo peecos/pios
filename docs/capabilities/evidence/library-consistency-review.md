@@ -85,9 +85,14 @@ The final corrective pass moved the completed-work bundle and structured-input p
 
 The final re-review of commit `fda4a68c65dfb72f08e8ea459809b4a35eb14783` found no blocking or major issues and returned `APPROVE`. It reconfirmed exact-head source and anchor integrity, 117/117/117 projection parity, required CRD structure, capability decomposition, semantic-class and hedge fidelity, public/private safety, architecture distinctions, evidence-level separation, and duplicate-boundary handling. A subsequent consistency edit applied the same approved hedge treatment to the inventory, alignment, and boundary-log projections. Narrow review of commit `8fe83c6693b5fe4f38e10403fd9d48f84a497294` also returned `APPROVE` and reconfirmed 117/117/117 parity.
 
-## Remaining limitations before publication
+## Retained limitations and subsequent publication
 
 - Restricted implementation coverage is incomplete for many capabilities; absence of a confirmed realization is preserved rather than inferred as absence of all implementation.
 - The unresolved-question register contains 104 active entries through `U106`; profile and interoperability decisions remain intentionally open.
-- Repository review/merge clearance is still pending; the separate methodology review is complete.
-- Website implementation, route creation, rendering verification, deployment, and live publication have not started.
+- The preceding review decisions describe the September 17 method milestone.
+  Subsequent repository merge and website publication are complete; their exact
+  PRs, revisions, live URLs and current verification are recorded in
+  [work status](../work-status.md#publication-state).
+- This method review does not itself certify website rendering or later source
+  revisions. Publication and future capability adoption retain their separate
+  evidence boundaries.

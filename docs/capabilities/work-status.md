@@ -1,5 +1,23 @@
 # PIOS Capability Library work status
 
+## December 9, 2026 session-close checkpoint
+
+**Current delivery state:** the initial extraction, independent method review,
+GitHub contribution and website publication are complete. The library contains
+117 draft CRDs and 117 inventory/alignment entries. Website projection currently
+includes 31 supporting documents. Draft/proposed status does not establish Core
+adoption, compatibility, implementation or production availability.
+
+Phases 0–4 are complete for the admitted historical corpus and bounded application
+assessment. Phase 5 initial publication is complete; ongoing evolution remains
+open. The October mobile candidates below are subsequent candidate work, not
+additional finalized CRDs and not an unfinished part of the initial publication.
+
+This checkpoint corrects the stale September publication labels below. It changes
+handoff documentation only; retained capability requirements and source pins
+remain unchanged. See [publication state](#publication-state) for exact revisions
+and [website publication](website-publication.md) for the delivery mechanism.
+
 ## October 8, 2026 continuation notice
 
 The [mobile interoperability candidate record](decisions/mobile-interoperability-candidates-2026-10-08.md)
@@ -8,10 +26,9 @@ inventory entries and retained evidence are unchanged. The checkpoint below
 records the earlier extraction/publication work, not the publication state of
 this new clarification. Read the current project-plan addition before continuing.
 
-**Updated:** September 17, 2026
-**Current phase:** Phase 4 documentation milestone approved; website contribution in progress
-**Branch:** `docs/capability-library-pilot`
-**Live-site impact:** none
+**Historical checkpoint:** September 17, 2026, before merge and website publication.
+The tranche log records the initial extraction and review sequence; use the
+December checkpoint and publication state for current delivery status.
 
 ## Completed
 
@@ -27,8 +44,10 @@ this new clarification. Read the current project-plan addition before continuing
 
 ## In progress
 
-- Record independent review clearance in the PIOS contribution.
-- Begin the separate `peecos-web` capability-library projection through the existing site workflow.
+- Initial publication has no remaining extraction or rendering task.
+- Subsequent work: disposition the three October mobile candidates against a
+  pinned current framework and existing CRDs; retain candidates until the normal
+  statement-ledger, MLE, evidence and inventory checks support a disposition.
 
 ## Phase 2 progress
 
@@ -142,14 +161,53 @@ this new clarification. Read the current project-plan addition before continuing
 
 ## Publication state
 
-- GitHub branch: `docs/capability-library-pilot`, pushed.
-- Initial documentation commit: `7409865`.
-- Current milestone revision: the latest head of PR #1; GitHub is the authoritative revision record.
-- Pull request/review: [PR #1](https://github.com/peecos/pios/pull/1) is open. The separate CRD-method review and narrow projection follow-up are approved; native repository review/merge state remains pending.
-- Website mechanism: verified at inspected source revision `08fd000`; publication plan recorded.
-- Website route: proposed `/pios/capabilities`; not yet created.
-- Live publication: not started.
+- PIOS [PR #1](https://github.com/peecos/pios/pull/1) merged September 17, 2026,
+  at `a77028d3aecda69b006454aebfdf35a66ae97def`; its contribution head was
+  `e4c19db0d6da20010f686f5610e5e8025d41e638`.
+- Website [PR #1](https://github.com/peecos/peecos-web/pull/1) merged September
+  17, 2026, at `b62185cc1abd0491afb326d365c93089a26def26`.
+- Readable CRD layout [PR #2](https://github.com/peecos/peecos-web/pull/2)
+  merged September 17, 2026, at `36a188419ea367d6dc0c8e428b94f4b8182e7d2b`.
+- The initial CRD method review and corrective re-reviews are recorded in
+  [library consistency review](evidence/library-consistency-review.md).
+  The prior session also reported a separate independent agent review and
+  corrected re-review of the website layout. These are AI-agent reviews, not
+  external human audits; the method review is the retained detailed report.
+- Live inventory: <https://www.peecos.org/pios/capabilities/>.
+- Representative CRD: <https://www.peecos.org/pios/capabilities/evaluate-outward-access-request/>.
+- Agent-readable index: <https://www.peecos.org/pios-capabilities.txt>.
+- December 9 verification: the live agent index and representative detail
+  identify PIOS revision `ac00ace2153c051a63ef6b1ca00f421df32c6aa4`;
+  the detail returns HTTP 200 and retains the document layout and
+  “Known public realizations” label. The website's checked-in projection at
+  `763381e` contains 117 CRDs and 31 supporting documents at the same source pin.
+- This handoff correction is later than that live projection. Publication of
+  these corrected supporting records requires a subsequent website sync and
+  deployment; it does not invalidate the already live CRDs.
+
+## Resume and close boundaries
+
+- Canonical plan: [project-plan.md](project-plan.md). Canonical inventory,
+  provenance, coverage, boundaries, alignment, public-safe realization records
+  and unresolved questions remain in this directory.
+- All 90 selected historical Markdown documents and all 26 admitted restricted
+  application documents have bounded dispositions. Static implementation
+  assessment remains incomplete for many capabilities; no application testing
+  or production behavior is inferred from documentation or static traces.
+- The initial review retained 104 unresolved questions. They are evidence and
+  design limitations, not missing initial-publication tasks.
+- Resume directly in the existing repositories. Preserve unrelated framework
+  edits and the website's pre-existing package-lock stash. Do not recreate a
+  library repository, source cache or competing plan, or delete retained source
+  evidence as part of closing this session.
+- The earlier session reported unsuccessful owner-History publication attempts.
+  GitHub/site publication and owner-History notification are separate outcomes;
+  do not infer a delivered notification from merged PRs.
 
 ## Next action
 
-Create and verify the corresponding `peecos-web` capability index/detail contribution against the independently approved PIOS revision.
+For the next extraction cycle, disposition the three October mobile candidates
+using the linked current framework and existing CRDs. For publication maintenance,
+sync the corrected supporting records through the existing website workflow and
+verify its represented revision after deployment. Neither task blocks closing
+the completed initial extraction/publication session.

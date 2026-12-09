@@ -4,6 +4,26 @@
 are implemented. Verify the represented revision and live deployment for each
 release rather than treating source synchronization as website publication.
 
+## Delivered publication and current checkpoint
+
+The initial library contribution and website projection merged September 17,
+2026, followed by the reviewed reading-layout improvement. Exact merge revisions
+and PRs are recorded in [work status](work-status.md#publication-state).
+
+Public surfaces are the [capability inventory](https://www.peecos.org/pios/capabilities/),
+[individual CRD pages](https://www.peecos.org/pios/capabilities/evaluate-outward-access-request/)
+and [agent-readable index](https://www.peecos.org/pios-capabilities.txt).
+On December 9, 2026, the live agent index and representative CRD identify source
+revision `ac00ace2153c051a63ef6b1ca00f421df32c6aa4`. The matching checked-in website
+projection contains 117 CRDs and 31 supporting documents. The representative
+detail returns HTTP 200 and includes the readable document layout and explicit
+“Known public realizations” label.
+
+These observations verify the stated source pin and representative content;
+they do not claim a new all-page rendering audit. The December handoff correction
+postdates this projection and needs the normal sync/deployment before it is
+represented by the website. Existing CRD publication is complete.
+
 ## Verified site mechanism
 
 The initial inspection at `peecos/peecos-web` revision `08fd000` established
