@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pal:thread:0.1",
+  "title": "PAL thread optional reference format v0.1",
+  "description": "Persistent conversation. Optional operational envelopes remain governed by their source contracts.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "thread_id": {
+      "$ref": "#/$defs/reference"
+    },
+    "owner_ref": {
+      "$ref": "#/$defs/reference",
+      "description": "Existing source-record owner scope; not permanent ownership or affiliation of the Pal."
+    },
+    "relationship_ref": {
+      "$ref": "#/$defs/reference",
+      "description": "Optional governing relationship/audience scope. Separate relationships can have different General threads for the same Pal; a reference alone grants no access."
+    },
+    "canonical_source_ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "general",
+        "focused",
+        "shared"
+      ]
+    },
+    "participant_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "uniqueItems": true
+    },
+    "adoption_state": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "adopted"
+      ]
+    },
+    "lifecycle": {
+      "type": "string",
+      "enum": [
+        "open",
+        "archived"
+      ]
+    },
+    "origin_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "uniqueItems": true
+    },
+    "work_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "uniqueItems": true
+    },
+    "outcome_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "uniqueItems": true
+    },
+    "context_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "uniqueItems": true
+    },
+    "governance_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "uniqueItems": true
+    },
+    "execution_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "uniqueItems": true
+    },
+    "related_threads": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      },
+      "uniqueItems": true
+    },
+    "surface_bindings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/binding"
+      },
+      "uniqueItems": true
+    },
+    "view_states": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/view_state"
+      },
+      "uniqueItems": true
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "extensions": {
+      "$ref": "#/$defs/extensions"
+    },
+    "pal_ref": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/reference"
+        },
+        {
+          "$ref": "urn:pal:legacy-identity-view:0.1#/$defs/identity_reference"
+        }
+      ],
+      "description": "Ordinary qualified Pal identity, or explicit scoped reference to an adopted unqualified identity under the versioned legacy compatibility contract. Never a bare native session/member ID."
+    },
+    "thread_name": {
+      "$ref": "#/$defs/text",
+      "description": "Human-readable mutable thread name; General is the initial default name."
+    },
+    "assignment_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+        "description": "Reference to an existing authoritative record.",
+        "x-information-role": "reference",
+        "x-interpretation": "deterministic",
+        "not": {
+          "pattern": "\\s"
+        }
+      },
+      "uniqueItems": true,
+      "description": "Scoped assignments associated with this thread; relationships may be many-to-many."
+    },
+    "record_type": {
+      "const": "pal.thread"
+    },
+    "schema_ref": {
+      "const": "urn:pal:thread:0.1"
+    }
+  },
+  "required": [
+    "thread_id",
+    "pal_ref",
+    "thread_name"
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "reference": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+      "not": {
+        "pattern": "\\s"
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "extensions": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z][a-z0-9.-]*:[A-Za-z0-9_.-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "application": {
+          "$ref": "#/$defs/text"
+        },
+        "namespace_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "native_ids": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "\\S"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "mapping_state": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "verified",
+            "conflicted",
+            "retired"
+          ]
+        },
+        "projection": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "excerpt",
+            "pointer",
+            "unknown"
+          ]
+        },
+        "observed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "required": [
+        "application",
+        "namespace_ref",
+        "native_ids",
+        "mapping_state",
+        "projection",
+        "observed_at",
+        "evidence_refs"
+      ]
+    },
+    "view_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "viewer_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "surface_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "pin_state": {
+          "type": "string",
+          "enum": [
+            "pinned",
+            "unpinned"
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "changed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "change_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "viewer_ref",
+        "surface_ref",
+        "pin_state",
+        "revision",
+        "changed_at",
+        "change_ref"
+      ]
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continued_from",
+            "branched_from",
+            "related_to",
+            "merged_from"
+          ]
+        },
+        "thread_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "relation",
+        "thread_ref",
+        "evidence_ref"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "modified_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "modified_by_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "previous_revision_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "adoption_decision_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "created_at",
+        "modified_at",
+        "modified_by_ref",
+        "evidence_refs"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "adoption_state": {
+            "const": "adopted"
+          }
+        },
+        "required": [
+          "adoption_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "required": [
+              "adoption_decision_ref"
+            ]
+          }
+        },
+        "required": [
+          "provenance"
+        ]
+      }
+    }
+  ]
+}

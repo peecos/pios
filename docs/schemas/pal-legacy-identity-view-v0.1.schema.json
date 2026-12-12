@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pal:legacy-identity-view:0.1",
+  "title": "PAL legacy identity compatibility view v0.1",
+  "description": "Read-only projection retaining the entire source JSON. Schema validation must be followed by mapped-value and reference equality validation.",
+  "type": "object",
+  "required": [
+    "record_type",
+    "schema_version",
+    "source_namespace_ref",
+    "source_record_ref",
+    "source_record",
+    "field_map",
+    "pal",
+    "pal_ref"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "record_type": {
+      "const": "pal.legacy-identity-view"
+    },
+    "schema_version": {
+      "const": "0.1"
+    },
+    "source_namespace_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+      "not": {
+        "pattern": "\\s"
+      }
+    },
+    "source_record_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+      "description": "Authoritative source or selected source revision; not a new profile master.",
+      "not": {
+        "pattern": "\\s"
+      }
+    },
+    "source_schema_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+      "description": "Optional existing source-format contract; no automatic source validation or authority claim.",
+      "not": {
+        "pattern": "\\s"
+      }
+    },
+    "source_record": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Complete source JSON, including unknown metadata, original field names, assignments, native bindings and pending operation state."
+    },
+    "field_map": {
+      "type": "object",
+      "required": [
+        "pal_id",
+        "pal_name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pal_id": {
+          "type": "string",
+          "pattern": "^(?:/(?:[^~/]|~[01])*)+$",
+          "description": "Non-root JSON Pointer into source_record; missing or non-string values are errors."
+        },
+        "pal_name": {
+          "type": "string",
+          "pattern": "^(?:/(?:[^~/]|~[01])*)+$",
+          "description": "Non-root JSON Pointer into source_record; missing or non-string values are errors."
+        }
+      }
+    },
+    "pal": {
+      "type": "object",
+      "required": [
+        "pal_id",
+        "pal_name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pal_id": {
+          "type": "string",
+          "pattern": "^\\S+$",
+          "not": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+                "not": {
+                  "pattern": "\\s"
+                }
+              },
+              {
+                "pattern": "\\s"
+              }
+            ]
+          },
+          "description": "Exact adopted legacy identity literal. Never a newly minted PAL ID."
+        },
+        "pal_name": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "description": "Derived display projection; not a standalone pal-profile-v0.1 record."
+    },
+    "pal_ref": {
+      "$ref": "#/$defs/identity_reference"
+    }
+  },
+  "$defs": {
+    "identity_reference": {
+      "type": "object",
+      "required": [
+        "source_namespace_ref",
+        "pal_id"
+      ],
+      "properties": {
+        "source_namespace_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+          "not": {
+            "pattern": "\\s"
+          }
+        },
+        "pal_id": {
+          "type": "string",
+          "pattern": "^\\S+$",
+          "not": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+                "not": {
+                  "pattern": "\\s"
+                }
+              },
+              {
+                "pattern": "\\s"
+              }
+            ]
+          },
+          "description": "Exact adopted legacy identity literal. Never a newly minted PAL ID."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Resolve the pair in the original stable identity authority; neither member is a replacement ID."
+    }
+  }
+}

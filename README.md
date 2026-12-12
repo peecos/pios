@@ -93,7 +93,10 @@ current Core compatibility or deployment claims:
 - [Cognitive Memory, Source Discovery, and Derived Representations v0.1](docs/cognitive-memory-source-discovery-and-derived-representations-v0.1.md)
 - [PIOS Portability Package v0.1](docs/pios-portability-package-v0.1.md)
 - [Operating Document Authority and Recovery v0.1](docs/operating-document-authority-and-recovery-v0.1.md)
-- [Persistent Agent Profile v0.1](docs/persistent-agent-profile-v0.1.md)
+- [PAL — Portable Agent Layer v0.1](docs/pal-v0.1.md)
+- [PAL legacy identity compatibility v0.1](docs/pal-legacy-identity-compatibility-v0.1.md)
+- [Persistent Agent Profile v0.1 — earlier compatibility format](docs/persistent-agent-profile-v0.1.md)
+- [Agent Thread v0.1](docs/agent-thread-v0.1.md)
 - [Proposed Apple-Local and Mixed-Device Profile v0.1](docs/apple-local-and-mixed-device-profile-v0.1.md)
 - [Ecosystem Participation and Project Catalog v0.1](docs/ecosystem-participation-and-project-catalog-v0.1.md)
 
@@ -115,12 +118,26 @@ copies do not replace their declared sources; document-edit permission does not
 grant policy-activation authority. Application recovery and response-loss
 examples live in the portability and integration companions, respectively.
 
-The persistent-agent profile separates durable identity, reusable professional
-roles, accountable assignments, runtime sessions and outward presentation.
-It supports flat owner-facing peers and optional named personas. Its reference
-schema is a draft implementation aid, not a mandatory Core wire format or proof
-of an activated roster. Personal names, runtime bindings and work associations
-belong to each owner's governed implementation records.
+PAL (Portable Agent Layer) separates a persistent, portable human-facing identity from the technical agents
+representing it. A Pal needs only `pal_id` and `pal_name`; descriptive profile
+detail grows as useful. One Pal may have many threads, concurrent assignments
+and execution instances. Pals scale relationships; agents scale execution.
+Persona remains optional presentation. PAL is independent of PIOS and EIOS;
+each can supply its existing intelligence, record ownership and governance.
+The optional reference schema is not a mandatory Core format or proof of live
+roster adoption. Earlier formats remain available for explicit compatibility. A versioned,
+read-only legacy view preserves adopted unqualified IDs, original metadata,
+assignments and native bindings without weakening ordinary qualified PAL IDs.
+`PAL.md` is the proposed readable definition convention. Reusable blueprints
+create new individuals; moves and definition updates preserve an existing Pal's
+identity. Ownership, stewardship and affiliations are governed relationships.
+Portability carries only information permitted by its sources, and does not
+require permanent membership of a particular PIOS or EIOS environment.
+
+The thread model adds a stable conversation identity linking Pal,
+work, execution and application-native records. Each conversation-enabled agent
+can expose its default thread as **General**. It defines a selectable schema and
+synthetic examples, without claiming live app synchronization or identity adoption.
 
 Named deployment-neutral product profile:
 
@@ -160,7 +177,7 @@ without network access or a deployed Core:
 python3 -B -m unittest discover -s tests -v
 ```
 
-The agent reference-schema tests use the optional Python `jsonschema` package
+The agent reference-schema tests use the optional Python `jsonschema>=4.18,<5` package
 with Draft 2020-12 and date-time format support (`jsonschema[format]`). If the
 package is absent, those tests are explicitly skipped and the documentation
 checks still run; missing date-time support is reported as an error. For a schema change,

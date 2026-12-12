@@ -1,5 +1,17 @@
 # Persistent Agent Profile v0.1
 
+**Compatibility note — December 8, 2026:** [PAL (Portable Agent Layer)](pal-v0.1.md)
+is the current terminology and simplified model for human-facing persistent
+identities. A Pal requires only `pal_id` and `pal_name`; its profile is optional.
+The schema on this page is the retained earlier representation, including its
+single embedded accountability object. Its requirements are not PAL minimum
+requirements. New PAL integrations use separate concurrent assignment records;
+legacy writers need an explicit scoped adapter before handling that case.
+Technical services and temporary workers may continue using agent terminology.
+Already adopted unqualified IDs use the [versioned legacy compatibility view](pal-legacy-identity-compatibility-v0.1.md)
+when represented in PAL. It preserves the entire source, including this earlier
+embedded assignment and its native bindings; it does not reissue an ID.
+
 Status: **draft, optional reference profile**. This companion clarifies
 [PIOS agent architecture](../index.html#agents). It supplies a field model and
 [JSON Schema](schemas/persistent-agent-profile-v0.1.schema.json), not a universal
@@ -25,8 +37,9 @@ not require human names or personalities.
 |---|---|---|
 | Persistent profile | One stable agent identity, with versioned definition and presentation | A rename, project change, provider change or new session does not create a new agent |
 | Professional role | Reusable job function or expertise pattern, with purpose, responsibilities and expected outcomes | Many agents may share a role; one agent may cover several roles |
-| Accountable operational assignment | One current accountable assignment per enabled position, fulfilled by one runtime or a coordinated team | This is responsibility for operating the position; it is separate from its many work assignments |
+| Accountable assignment | Zero, one or many concurrent scoped assignments per Pal, each fulfilled by an execution or coordinated team | Mandates and work records resolve accountability; General and any coordinator are not mandatory execution gateways |
 | Execution instance | Actual runtime, harness, host, provider/model and session, with observation time and assignment link | One persistent identity may have concurrent instances; a session may change assignments over time only through explicit, time-bounded attribution |
+| Agent Thread | Continuing conversation with its own stable identity, work links and app/runtime references | One conversation may span several surfaces and sessions; its identity is separate from a tab, title or task |
 | Work and operation | Task, project, deliverable or operation with its own identity and execution provenance | Project names organize work; they do not define persistent people-like identities |
 | Presentation and interface | Optional name, persona, assets, interaction style and supported interfaces | Voice, a model name or a job title does not establish identity or authority |
 | Outward representation | Disclosure identity and audience for an external interaction | Private owner-facing identity does not grant a public representative access to private context |
@@ -60,8 +73,9 @@ or quality review. Vertical responsibility follows a bounded function or domain
 through its outcomes. Both may be broad or specialized. These axes do not imply
 rank. Design, research, commercial strategy, go-to-market, marketing, sales and
 brand are valid profession or expertise patterns, not a universal staffing list.
-Several roles can be combined initially and separated when workload, quality,
-distinct perspective or continuity provides evidence for doing so.
+Several roles can be combined initially. Distinct relationships, responsibilities,
+independent judgment or perspective can justify another Pal; workload alone
+normally calls for more technical execution capacity within the existing Pal.
 
 Job profiles contribute purpose, responsibilities, deliverables, interfaces and
 success measures. Professional profiles contribute expertise and source-linked
@@ -69,6 +83,22 @@ work portfolios. UX persona cards contribute optional interaction style and
 recognition cues. None justifies invented credentials, biography, competence or
 authority. Playful characterization must remain compatible with accuracy,
 uncertainty, owner preferences and the current task.
+
+No profile characteristic assigns an intelligence level or a skill ceiling.
+Names, personalities, job titles, specialties and visibility describe identity,
+responsibility and preferred interaction; they do not imply a stronger or weaker
+model, fixed reasoning depth, or exclusive competence. Typical skills are useful
+emphases and evidence links, not a limit on other permitted skills.
+
+Actual capability depends on the model and configuration selected for each
+execution, the available tools and skills, relevant context and execution
+conditions. One persistent identity may use different models across tasks or
+sessions, or change models during continuing work. Preserve the actual
+provider/model and configuration provenance for each execution segment;
+capability observations and outcome evidence retain that scope. Model
+preferences are revisable routing defaults, not persona traits or fixed
+capability tiers. Mandates, mode contracts and effective permissions remain
+independent constraints on authorized action.
 
 Persona characterization can reference the separate
 [interaction-preference capability](capabilities/crds/configure-personal-ai-interaction-preferences.md)
@@ -126,6 +156,15 @@ label does not establish equivalence. Voice can accompany any supported mode.
 
 ## Profile fields
 
+The optional `default_thread_ref` links to the agent's default conversation,
+initially titled **General**, under the [Agent Thread reference model](agent-thread-v0.1.md).
+Each conversation-enabled agent/owner pair has one current default across its
+applications. A proposal can omit this reference until the actual identity is
+established. The adopting implementation verifies that the reference resolves
+to a General thread for the same agent and owner; the profile schema alone
+cannot verify that relationship. Other threads are found through their agent
+and participant references, without maintaining a second thread inventory here.
+
 The required reference core is `schema_version`, `agent_id`, `owner_ref`,
 `revision`, `canonical_source_ref`, `purpose`, `adoption_state` and
 `operation_state`. Adoption and enabled-operation conditions add requirements
@@ -139,6 +178,7 @@ skill or portfolio evidence is available; it is not a production-readiness test.
 | Life domains | Multiple domain references | Use the [PIOS life-domain model](../index.html#life-domains) and personal glossary; do not require one agent per domain |
 | Relationship | Visibility, contact pattern, intended lifespan | Owner-facing peers, persistent background agents and temporary execution are distinct |
 | Interaction | Supported modes and interfaces | Actual execution rights remain scoped to the current mandate |
+| Default conversation | `default_thread_ref` | Stable General thread reference, independent of app member, tab or native session IDs |
 | Skills and tools | Skill reference, typical emphasis, evidence references, typical tool references | Availability and routing preference do not establish use, expertise or exclusive access |
 | Deployment | System role, preferred location, assignment references, timestamped runtime observations and execution bindings | Preferences and declared support are separate from verified current state |
 | Accountability | Current assignment, accountable party, mandate and scope references, team coordination, member responsibility and writer-assignment references | Required for enabled operation; policy and resource checks remain external |
@@ -146,7 +186,7 @@ skill or portfolio evidence is available; it is not a production-readiness test.
 | Runtime documents | Kind, source and target references, version, sync state, evidence and observation time | Includes `AGENTS.md`, `agent.md`, `CLAUDE.md`, `memory.md`, skill/config files and deployment-specific instructions |
 | Continuity | Governed History/Update references, per-source coverage cursors, open work, pending operations, acknowledgement evidence | Read the existing shared timeline and newer work; do not maintain a parallel accumulating biography |
 | Work associations | Work/source references, relation, state, evidence, original execution reference and decision | Link historical work without changing who actually performed it |
-| Outcomes | Objective, key-result, metric and evidence references; next review | Optional OKR/KPI style accountability tied to useful outcomes and quality |
+| Outcomes | Goal/objective, target/key-result, measure/metric and evidence references; next review | Existing PIOS goals, targets and success measures; OKR/KPI are contextual business vocabulary for the same records |
 | Provenance | Created/modified times, modifier, change reason, previous revision, adoption decision | Record definition changes without claiming they are deployed |
 | Extensions | Namespaced implementation fields | Cannot override the base meanings or authorize effects |
 
@@ -157,6 +197,28 @@ observations and a proposed historical association. All example identifiers,
 names, hosts and references are fictional; neither example is an operational
 record or an owner adoption. Their synthetic references deliberately do not
 resolve to real systems.
+
+## Goals, targets and success measures
+
+Use PIOS's [functional flow](../index.html#functional-flow) and existing goals
+and targets. General personal-use wording takes priority; business terminology
+is an alternative presentation of the same meaning, not a parallel goal system.
+
+| PIOS / personal wording | Business wording | Reference-format field |
+|---|---|---|
+| Goal or intended outcome | Objective | `outcomes.objective_refs` |
+| Selected target or success criterion for a goal | Key result | `outcomes.key_result_refs` |
+| Selected ongoing progress, quality or service measure | KPI | `outcomes.metric_refs` |
+| Goal together with its selected targets/key results | OKR | The linked goal and target records above |
+
+These are contextual equivalents. A metric is not automatically a KPI or key
+result; an ongoing observation remains distinct from a target for a selected
+period. Reviews, evidence, baselines and targets belong to the same underlying
+records regardless of wording. Personal goals may use qualitative success
+criteria where appropriate. Keep current field names and source identities;
+changing display vocabulary does not create duplicate records or require a
+schema migration. Outcome evidence must identify the actual work and execution
+conditions; it is not a permanent intelligence score for a persona.
 
 ## Runtime and instruction-file continuity
 

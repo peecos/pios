@@ -5,6 +5,7 @@ import unittest
 from urllib.parse import unquote, urlsplit
 
 from test_core_app_documentation import ROOT, anchors, normalized
+from public_document_privacy import assert_public_profile
 
 
 NOTICE = "docs/pios-mobile-contract-alignment-2026-10-08.md"
@@ -19,8 +20,8 @@ class MobileContractAlignmentTests(unittest.TestCase):
         for path in paths:
             text = path.read_text()
             with self.subTest(source=path.name):
-                for marker in ("/Users/", "~/", "Storage-wiki/", "ValtoAI/", "owner iPhone `"):
-                    self.assertNotIn(marker, text)
+                assert_public_profile(self, text)
+                self.assertNotIn("owner iPhone `", text)
                 self.assertNotRegex(text, r"Owner validation (?:showed|produced|aligned|passed at)\s+\d")
 
     def test_companions_distinguish_indie_from_dependent_lifestory(self):
@@ -79,8 +80,7 @@ class MobileContractAlignmentTests(unittest.TestCase):
         inventory_crds = set(re.findall(r"\]\(crds/([^/)]+\.md)\)", inventory))
         files = {path.name for path in (ROOT / "docs/capabilities/crds").glob("*.md")}
         self.assertEqual(inventory_crds, files, "Inventory and CRD files must agree, not merely have equal counts")
-        for private_marker in ("/Users/", "owner_valto", "valto-agents-vm"):
-            self.assertNotIn(private_marker, text)
+        assert_public_profile(self, text)
 
     def test_notice_candidate_and_library_links_resolve(self):
         for name in (NOTICE, CANDIDATES, "docs/capabilities/README.md", "docs/capabilities/project-plan.md", "docs/capabilities/work-status.md"):

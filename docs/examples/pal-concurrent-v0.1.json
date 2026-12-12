@@ -1,0 +1,103 @@
+{
+  "notice": "Synthetic relationship example. Supporting records use illustrative existing-system fields, not mandatory PAL schemas. No live authority or capability is asserted.",
+  "pal": {
+    "pal_id": "urn:uuid:20000000-0000-4000-8000-000000000001",
+    "pal_name": "Rowan",
+    "pal_profile": {
+      "purpose": "Help people understand evidence and make useful choices.",
+      "primary_roles": ["Research and decision support"],
+      "expertise": ["Evidence synthesis"],
+      "preferred_interaction": {"default_mode": "thinker"},
+      "preferred_execution": {
+        "model_selection": ["Choose suitable reasoning and coding capability per task."]
+      }
+    },
+    "pal_default_thread_id": "urn:uuid:30000000-0000-4000-8000-000000000001"
+  },
+  "threads": [
+    {
+      "thread_id": "urn:uuid:30000000-0000-4000-8000-000000000001",
+      "pal_ref": "urn:uuid:20000000-0000-4000-8000-000000000001",
+      "thread_name": "General",
+      "kind": "general"
+    },
+    {
+      "thread_id": "urn:uuid:30000000-0000-4000-8000-000000000002",
+      "pal_ref": "urn:uuid:20000000-0000-4000-8000-000000000001",
+      "thread_name": "Compare evidence",
+      "kind": "focused",
+      "assignment_refs": ["example:assignment-research"],
+      "execution_refs": ["example:execution-research", "example:execution-review"]
+    },
+    {
+      "thread_id": "urn:uuid:30000000-0000-4000-8000-000000000004",
+      "pal_ref": "urn:uuid:20000000-0000-4000-8000-000000000001",
+      "thread_name": "Prototype evidence viewer",
+      "kind": "focused",
+      "assignment_refs": ["example:assignment-prototype"],
+      "execution_refs": ["example:execution-prototype"]
+    }
+  ],
+  "assignments": [
+    {
+      "assignment_id": "example:assignment-research",
+      "pal_ref": "urn:uuid:20000000-0000-4000-8000-000000000001",
+      "status": "active",
+      "mandate_ref": "example:mandate-research",
+      "scope_ref": "example:scope-evidence-brief",
+      "work_refs": ["example:work-research"]
+    },
+    {
+      "assignment_id": "example:assignment-prototype",
+      "pal_ref": "urn:uuid:20000000-0000-4000-8000-000000000001",
+      "status": "active",
+      "mandate_ref": "example:mandate-prototype",
+      "scope_ref": "example:scope-prototype",
+      "work_refs": ["example:work-prototype"]
+    }
+  ],
+  "executions": [
+    {
+      "execution_id": "example:execution-research",
+      "represents_pal_ref": "urn:uuid:20000000-0000-4000-8000-000000000001",
+      "assignment_ref": "example:assignment-research",
+      "actual_actor_ref": "example:runtime-research",
+      "write_scope_refs": ["example:brief-source"],
+      "native_session_id": "session-17",
+      "session_namespace_ref": "example:provider-a-installation"
+    },
+    {
+      "execution_id": "example:execution-prototype",
+      "represents_pal_ref": "urn:uuid:20000000-0000-4000-8000-000000000001",
+      "assignment_ref": "example:assignment-prototype",
+      "actual_actor_ref": "example:runtime-prototype",
+      "write_scope_refs": ["example:prototype-source"],
+      "native_session_id": "session-17",
+      "session_namespace_ref": "example:provider-b-installation"
+    },
+    {
+      "execution_id": "example:execution-review",
+      "assignment_ref": "example:assignment-research",
+      "actual_actor_ref": "example:runtime-review",
+      "delegation_ref": "example:delegation-review",
+      "parent_execution_ref": "example:execution-research",
+      "write_scope_refs": ["example:review-note"],
+      "native_session_id": "session-18",
+      "session_namespace_ref": "example:provider-a-installation"
+    }
+  ],
+  "work": [
+    {
+      "work_id": "example:work-research",
+      "accountable_pal_ref": "urn:uuid:20000000-0000-4000-8000-000000000001",
+      "assignment_ref": "example:assignment-research",
+      "mandate_ref": "example:mandate-research"
+    },
+    {
+      "work_id": "example:work-prototype",
+      "accountable_pal_ref": "urn:uuid:20000000-0000-4000-8000-000000000001",
+      "assignment_ref": "example:assignment-prototype",
+      "mandate_ref": "example:mandate-prototype"
+    }
+  ]
+}

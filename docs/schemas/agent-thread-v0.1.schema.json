@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:peecos:pios:agent-thread:0.1",
+  "title": "Agent Thread v0.1 — optional reference format",
+  "description": "Structural validation only; identity uniqueness, reference resolution, access, default-pointer consistency and live recovery require implementation checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "thread_id": {
+      "$ref": "#/$defs/reference"
+    },
+    "owner_ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "canonical_source_ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "general",
+        "focused",
+        "shared"
+      ]
+    },
+    "title": {
+      "$ref": "#/$defs/text"
+    },
+    "agent_ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "participant_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "uniqueItems": true
+    },
+    "adoption_state": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "adopted"
+      ]
+    },
+    "lifecycle": {
+      "type": "string",
+      "enum": [
+        "open",
+        "archived"
+      ]
+    },
+    "origin_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "uniqueItems": true
+    },
+    "work_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "uniqueItems": true
+    },
+    "outcome_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "uniqueItems": true
+    },
+    "context_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "uniqueItems": true
+    },
+    "governance_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "uniqueItems": true
+    },
+    "execution_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "uniqueItems": true
+    },
+    "related_threads": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      },
+      "uniqueItems": true
+    },
+    "surface_bindings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/binding"
+      },
+      "uniqueItems": true
+    },
+    "view_states": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/view_state"
+      },
+      "uniqueItems": true
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "extensions": {
+      "$ref": "#/$defs/extensions"
+    }
+  },
+  "required": [
+    "schema_version",
+    "thread_id",
+    "owner_ref",
+    "canonical_source_ref",
+    "revision",
+    "kind",
+    "title",
+    "agent_ref",
+    "adoption_state",
+    "lifecycle",
+    "provenance"
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "reference": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+      "not": {
+        "pattern": "\\s"
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "extensions": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z][a-z0-9.-]*:[A-Za-z0-9_.-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "application": {
+          "$ref": "#/$defs/text"
+        },
+        "namespace_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "native_ids": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "\\S"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "mapping_state": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "verified",
+            "conflicted",
+            "retired"
+          ]
+        },
+        "projection": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "excerpt",
+            "pointer",
+            "unknown"
+          ]
+        },
+        "observed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "required": [
+        "application",
+        "namespace_ref",
+        "native_ids",
+        "mapping_state",
+        "projection",
+        "observed_at",
+        "evidence_refs"
+      ]
+    },
+    "view_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "viewer_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "surface_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "pin_state": {
+          "type": "string",
+          "enum": [
+            "pinned",
+            "unpinned"
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "changed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "change_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "viewer_ref",
+        "surface_ref",
+        "pin_state",
+        "revision",
+        "changed_at",
+        "change_ref"
+      ]
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "continued_from",
+            "branched_from",
+            "related_to",
+            "merged_from"
+          ]
+        },
+        "thread_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "relation",
+        "thread_ref",
+        "evidence_ref"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "modified_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "modified_by_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "previous_revision_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "adoption_decision_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "created_at",
+        "modified_at",
+        "modified_by_ref",
+        "evidence_refs"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "adoption_state": {
+            "const": "adopted"
+          }
+        },
+        "required": [
+          "adoption_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "required": [
+              "adoption_decision_ref"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
