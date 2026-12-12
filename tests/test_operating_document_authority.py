@@ -3,6 +3,7 @@
 import unittest
 
 from test_core_app_documentation import ROOT, normalized, parse_html
+from public_document_privacy import assert_public_profile
 
 
 PROFILE = "docs/operating-document-authority-and-recovery-v0.1.md"
@@ -105,11 +106,7 @@ class OperatingDocumentAuthorityTests(unittest.TestCase):
         ))
 
     def test_profile_excludes_private_installation_details(self):
-        for marker in ("/Users/", "~/", "owner_valto", "valto-agents-vm",
-                       "Valtos-Ally-Mac", "ValtoAI/", "a55cea260a05f4db",
-                       "25,066", "45,566", "730-file"):
-            with self.subTest(marker=marker):
-                self.assertNotIn(marker, self.profile)
+        assert_public_profile(self, self.profile, exclude_measurements=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,507 @@
+# PAL — Portable Agent Layer v0.1
+
+Status: **PAL terminology selected; optional reference format under development.**
+This model is independent of PIOS, EIOS, applications, providers and runtimes.
+PIOS can adopt it using existing governed records; it does not add a mandatory
+Core API, registry, memory service or compatibility level. Earlier persistent
+agent and Agent Thread formats remain readable compatibility formats.
+
+**A Pal is a persistent, portable, human-facing AI identity that can be represented by
+one or more technical agents, across multiple threads, sessions, models,
+runtimes and machines. Humans interact with Pals. Pals operate through agents.**
+
+PAL names the technical layer. Pal and Pals name individual identities.
+The formal expansion is **Portable Agent Layer**; persistence remains essential.
+Portability covers models, runtimes, machines, applications and frameworks, and
+also changes of owner, steward or organizational affiliation when authorized.
+The friendly meaning is intentional: **Me and my Pals**. A Pal can support any
+part of life, including learning, interests, companionship and personal matters;
+employment or productivity is not a required purpose. People need not track
+which technical agents or machines currently represent the Pal.
+Persona means optional personality and presentation, not identity. A Pal can
+usually work in the background and still have a continuing human relationship.
+A permanent infrastructure service or temporary worker does not become a Pal
+merely because it has a name. Technical agents need not have Pal profiles.
+
+## Start with two fields
+
+```json
+{
+  "pal_id": "urn:uuid:20000000-0000-4000-8000-000000000001",
+  "pal_name": "Rowan"
+}
+```
+
+This is a complete minimal definition, using a fictional example identity.
+An optional `pal_profile.purpose` can explain the main reason for the relationship.
+No job specification, formal maturity level, personality, thread, running model,
+assignment, PIOS installation or adoption workflow is required to describe a Pal.
+Profile detail grows through actual use, instructions, feedback and needs.
+Observed suggestions remain distinguishable from accepted instructions.
+
+The [Pal schema](schemas/pal-profile-v0.1.schema.json) requires only `pal_id` and
+`pal_name`. Every other field is optional. The comprehensive example illustrates
+possible richness, not minimum configuration. An integrating system still
+applies its actual permissions, provenance and record-update rules; a small
+profile does not bypass them. Those requirements can live in its existing
+record envelope instead of being repeated in every Pal document.
+
+Use an existing adopted persistent identity where available. Otherwise an opaque,
+globally unique, namespace-qualified ID such as `urn:uuid:<UUID>` is the reference
+convention. Preserve the value through renames and format changes. Name, role,
+project, model, session, host and app-member IDs do not substitute for it.
+The ordinary format validates qualified spelling, not uniqueness, ownership or authority.
+An already adopted unqualified ID is retained verbatim through the separate
+[versioned legacy compatibility view](pal-legacy-identity-compatibility-v0.1.md),
+not forced into the ordinary schema by prefixing or issuing a replacement ID.
+
+## PAL.md: a readable portable definition
+
+`PAL.md` is a **proposed convention**, not an already standardized filename that
+all existing frameworks automatically load. It describes an enduring collaborator
+in ordinary Markdown, with a little deterministic metadata where useful. A
+compatible environment can explicitly read it and resolve its authorized source
+references. No dedicated app, server, runtime, registry or packaging framework
+is required to start. The JSON representation is optional.
+
+| Definition | What it describes |
+|---|---|
+| `SKILL.md` | How to do a particular kind of work |
+| `PAL.md` | Who is collaborating and their primary purpose, responsibilities and approach |
+| Staff blueprint | How several Pals or reusable definitions can collaborate |
+| PIOS / EIOS | Personal or institutional intelligence and governance available through relationships |
+
+A Pal may discover, select, combine, apply and develop skills within the current
+mandate. Skills remain separate reusable resources, with their own format,
+version and applicable rights. PAL does not redefine `SKILL.md` or make every
+listed skill available, installed, trustworthy or licensed for redistribution.
+
+An individual definition can start this small:
+
+```markdown
+---
+pal_id: "urn:uuid:20000000-0000-4000-8000-000000000001"
+pal_name: "Rowan"
+---
+
+Curious help with evidence, decisions and learning, across work and everyday life.
+```
+
+Only the two identity/name attributes are necessary for this individual.
+Frontmatter is the proposed machine-readable carrier; an existing record may
+supply the same metadata. Filename, directory and headings do not establish
+identity. Plain prose can evolve without filling a comprehensive form.
+
+Keep primary purpose, typical responsibilities, optional persona, working
+principles and preferred capabilities in `PAL.md`. Link to skills and existing
+governing sources where useful. Keep affiliations, actual grants, assignments,
+threads, sessions, runtime state, measurements and historical evidence in their
+own sources. A rich profile view can combine these references without making
+the definition an accumulating database.
+
+Choose one authoritative definition source. If `PAL.md` is that source, a JSON
+profile or UI derived from it records its source and revision; edits return
+through the same authority or explicit reconciliation. If a governed structured
+record is authoritative, `PAL.md` can instead be its declared export. Do not
+maintain both as independent masters. `definition_ref` can identify the selected
+definition revision. A path is a location, never a replacement for `pal_id`.
+
+The [Rowan PAL.md](examples/pals/rowan/PAL.md) is a fuller example. The surrounding
+comprehensive assessment contains operational and historical detail; that detail
+does not all belong in the portable definition file.
+
+## Reusable blueprints and particular Pals
+
+A reusable definition describes a possible collaborator. A particular Pal has
+its own identity, relationships and accumulated experience. Sharing a definition
+does not transfer an individual. The [research collaborator blueprint](examples/pal-blueprints/research-collaborator/PAL.md)
+is explicitly labelled `definition_kind: blueprint` and contains **no `pal_id`**.
+It can carry `blueprint_id` and `blueprint_version` when sharing or update lineage
+makes them useful; those are definition identifiers, not a live identity.
+
+| Operation | Identity and version behavior | Information treatment |
+|---|---|---|
+| Share a blueprint | Same blueprint/version; no Pal is created or transferred | Share only the definition and redistributable resources |
+| Create a new Pal from it | Establish a new `pal_id` and name; optionally record `origin_blueprint_ref` to the exact version | Start new relationships/history; no automatic inheritance of grants, sessions or reputation |
+| Move an existing Pal | Preserve `pal_id`; record changed locations, relationships and applicable authority | Move only permitted information; preserve thread identities and source references where applicable |
+| Update an existing definition | Preserve `pal_id`; advance its definition revision with source provenance | Review/apply the change; do not reset experience or silently replace mandates |
+
+[Rue](examples/pals/rue/PAL.md) and Rowan illustrate two separate individuals
+from the same blueprint. They do not share identity or private history. A later
+blueprint release is an available update, not permission to overwrite either
+individual's evolving definition. `origin_blueprint_ref` retains the creation
+lineage; an applied later update belongs in change provenance. Format version,
+blueprint version and individual definition revision are different concepts.
+Use existing document/Git versions where available rather than adding counters
+solely to populate a form.
+
+Copying an individual's `PAL.md` for backup or migration keeps that identity; it
+does not create a second Pal. Deliberately creating another individual from that
+definition assigns a new identity and carries only permitted reusable content.
+Two simultaneous copies with the same ID represent the same Pal and must respect
+current assignments and source ownership; a copied file is not a new independent
+writer or proof of identity, control, access or right to impersonate that Pal.
+
+## Ownership, stewardship and affiliations are relationships
+
+A Pal may be independently operated, work with several organizations at once, or
+move between personal and institutional contexts. Independent operation is a
+relationship arrangement, not a new fundamental Pal type or a claim of legal
+personhood. Relationships can change while the Pal's identity continues.
+
+Distinguish the author/licensor of a reusable blueprint, stewardship or control
+of an individual definition, its technical operator, organizational affiliations,
+the party commissioning an assignment, and the owners of information used for
+that assignment. None is necessarily the same party. Hosting does not confer
+ownership; affiliation does not grant access or ownership of the Pal. Record an
+ownership transfer only where applicable rights and the involved authorities
+permit it. The human analogy does not settle those rights by itself.
+
+Use existing relationship, contract, mandate and source-governance records. Where
+needed, each relationship identifies the Pal and other party, its meaning/scope,
+effective period and authority/evidence. These are illustrative information
+requirements when an actual relationship exists, not mandatory Pal creation
+fields or a new relationship database. Optional `relationship_refs` point to
+those authoritative records; current membership lists are generated views.
+
+The earlier optional profile-envelope `owner_ref` means the owner of that source
+record in its existing contract. Preserve that value and contract when reading
+legacy data; it must not be promoted to an inseparable owner of the Pal, all its
+history or every source it can access. New portable definitions need no owner
+field. PIOS/EIOS membership and ecosystem classification belong to contextual
+relationships, not exclusive identity categories.
+
+Confidential context remains under each source owner's rights. Moving an identity
+does not copy an institution's knowledge, grants, credentials or conversations
+into another institution. Transferable experience and skills still need a basis
+for reuse; summarization or removing names does not automatically make confidential
+material portable. Reference metadata, titles and relationship existence can
+themselves require restricted disclosure. Omit or redact them when the destination
+is not entitled to see them, recording the private continuity gap at the source.
+
+An engagement may end while other affiliations continue. Its grants and writer
+assignments follow their actual termination/revocation rules. Pending work and
+unknown operation results still need attributable handoff or reconciliation;
+changing affiliation must not silently restart or duplicate them.
+
+## Vocabulary and information ownership
+
+| Attribute | Meaning | Authoritative home / treatment |
+|---|---|---|
+| `pal_id` | Stable identity | Pal identity record; required |
+| `pal_name` | Human-readable name | Pal identity record; required; changeable, not a unique key |
+| `pal_profile` | Optional descriptive detail | Pal definition or an existing governed profile source |
+| `pal_ref` | Reference to a Pal | Thread, assignment, work or execution relationship |
+| `pal_thread_ids` | Threads whose continuity Pal is this Pal | Generated view of authoritative thread relationships; no separately edited list |
+| `pal_default_thread_id` | Current General conversation | Optional pointer on the Pal record; one authoritative value per relationship scope |
+| `thread_id` | Persistent conversation identity | Thread record; survives replacement of execution |
+| `thread_name` | Human-readable conversation name | Thread record; changeable |
+| `agent_session_ids` | Associated technical sessions | Generated view of execution bindings, retaining provider/runtime namespace and provenance |
+
+Derived lists are not accepted as writable profile fields in the reference
+schema. A read model may expose them, with source references, generation time,
+coverage and access filtering. A list of bare native session strings is not a
+universal join key. Preserve each native identifier and its namespace; obtain
+state and actuality from the source execution record.
+
+`record_type`, `schema_version`, `schema_ref`, `revision`, `owner_ref`,
+`canonical_source_ref` and `provenance` are optional record-envelope information.
+They can be supplied by an existing storage/API contract. Their omission from
+the minimal Pal definition does not remove the need to know whose information
+is being handled or which copy governs an action. The supplied `schema_ref`
+values identify these reference schemas; they do not promise a network resolver.
+`definition_ref`, `origin_blueprint_ref` and `relationship_refs` are optional
+references when those sources exist. None increases the two-field minimum.
+Existing `owner_ref` is a compatibility envelope field as clarified above, not
+a permanent affiliation or permission bundle.
+
+## Descriptive guidance and deterministic constraints
+
+**Be descriptive wherever possible and deterministic wherever necessary.**
+
+Most profile characteristics express primary, typical, preferred or default
+behavior. These can evolve and can be adapted to a task within its mandate:
+
+| Optional profile detail | Intended meaning |
+|---|---|
+| Primary roles and standing responsibilities | Focus and continuity, not an exclusive job description |
+| Expertise and typical skills/tools | Useful emphasis; not a capability ceiling or an access grant |
+| Persona | Adaptable interaction style; not intelligence, credentials or biography |
+| Life domains and context relevance | Cross-cutting lenses, not departments or information silos |
+| Preferred models, runtimes and locations | Routing preferences; actual execution is recorded separately |
+| Preferred interaction mode/interfaces | Defaults, not proof of enabled behavior or permission |
+| Success indicators and learning goals | Useful guidance; agreed targets and measures retain their own records |
+
+Actual intelligence and execution capability depend on the model/configuration,
+tools, skills, relevant context and conditions of each execution. A research Pal
+may do authorized engineering work with suitable resources. Adding execution
+capacity does not automatically justify creating another Pal.
+
+Deterministic requirements belong in attributable mandates, policy/grant
+records, work commitments, source-ownership records, operations and execution
+bindings. Examples include spending and disclosure limits, exclusive writer
+ownership, effective permissions and technically necessary interoperability
+contracts. References to these records are exact; their content is enforced at
+the actual action boundary. Free-text preferences cannot grant or revoke rights.
+Missing permissions mean unspecified in the profile, never permission granted.
+
+The schema annotates fields with their information role and interpretation.
+Shape validation detects bad structure; it does not enforce external policies.
+Descriptive vocabularies use suggestions rather than closed professional or
+personality enums. Exact machine states use enums only in records that need
+them. Missing optional detail is unspecified, not false, zero, unavailable or
+verified. Configuration, activation and observed state remain separate.
+
+## Threads, representation and delegation
+
+A [Pal thread](schemas/pal-thread-v0.1.schema.json) minimally names `thread_id`,
+`pal_ref` and `thread_name`. Its record may also reference existing work,
+assignments, outcomes, executions, participants and application bindings.
+These records can remain in their current authoritative systems. `pal_ref` is
+ordinarily the qualified Pal ID string. An already adopted unqualified identity
+uses the explicit scoped reference in the [legacy compatibility contract](pal-legacy-identity-compatibility-v0.1.md);
+a bare unqualified string is not a valid ordinary reference.
+
+```mermaid
+flowchart LR
+  P[Pal identity and optional profile] --> G[General conversation]
+  P --> T[Other persistent threads]
+  T <--> A[Concurrent scoped assignments]
+  A --> W[Work and accountability]
+  W --> O[Outcomes and evidence]
+  T <--> E[Technical execution instances]
+  E --> B[Native sessions and app bindings]
+```
+
+General is the default conversation once conversations are set up. A Pal can
+exist before it. `pal_default_thread_id` points to one current General in the
+relevant owner/relationship scope; do not create one per device or provider.
+General's initial `thread_name` is `General`; renaming it preserves identity.
+A profile without a default pointer is valid. An implementation enabling the
+default conversation resolves the pointer, Pal and scope together. General is
+not a mandatory scheduler, exclusive executor or universal route for all work.
+The common single-relationship case uses a single pointer. Multi-audience deployments
+keep separately governed scope-specific relationship records, not a shared
+General that exposes private conversations to every audience. The same Pal can
+have separate General threads for distinct personal or organizational relationship
+scopes. A global shared definition must not expose one party's private default to
+another. Scope-specific relationship records then carry the applicable default;
+the profile shortcut is omitted unless its scope is unambiguous.
+
+Threads and work are many-to-many. Threads and sessions can also be many-to-many
+when messages and operations have explicit attribution. Multiple concurrent or
+sequential executions may represent the same Pal within one or several threads.
+**Representation** means acting as that persistent identity under the applicable
+mandate. **Delegation** means one actor assigns scoped work to another under
+actual delegated authority. Representation alone does not establish a parent,
+subordinate relationship or reporting hierarchy. Record delegation only where it
+actually occurred, with the mandate, parent, work scope and actual actor.
+
+The earlier [thread companion](agent-thread-v0.1.md) retains the detailed
+continuity rules for native bindings, branching, pinning and recovery. Its
+legacy `agent_ref` corresponds to `pal_ref`, and `title` to `thread_name`.
+Native app field names and values stay untouched. A new branch gets a new
+thread identity and a source relationship. Rename, unpin, archive, execution
+replacement and migration do not themselves replace identity, finish work,
+cancel work, delete history, grant access or replay a previous request.
+
+## Concurrent assignments and accountability
+
+A Pal may have **zero, one or many concurrent assignments**. There is no global
+single-assignment invariant and no required single coordinating process. A
+coordinating assignment may exist where useful. It has its own scope, not
+automatic authority over every other assignment for the Pal.
+
+| Record | Accountability |
+|---|---|
+| Pal | Continuity of relationship and standing responsibility |
+| Assignment | Applicable mandate, scope, participants and coordination arrangement |
+| Work | Accountable party for a particular objective or commitment |
+| Execution | Actual technical actors, sessions, models, hosts and operations |
+| Outcome | What was accomplished, its evidence and original attribution |
+
+Keep one unambiguous accountable party at the work/mandate boundary where it is
+needed; this is not a limit of one assignment for the whole Pal. A team can
+fulfill that responsibility if integration ownership and conflict resolution
+are explicit. Different threads may progress independently. Before shared
+mutation, verify the applicable mandate, current work owner, scoped writer
+ownership and operation state. Preserve operation IDs, reconcile uncertain
+results and record handoff before continuing. Profile identity is not a lock.
+Schema validation cannot prove absence of competing writers or duplicate work.
+
+**Pals scale relationships. Agents scale execution.** Create another Pal when
+a distinct relationship, perspective, standing responsibility or independent
+judgment is useful. Throughput alone normally calls for additional executions.
+Owner-facing Pals are flat peers unless an actual mandate says otherwise;
+coordinator, assistant, architect and project coordinator describe functions.
+
+## Independent PAL, personal PIOS and institutional EIOS
+
+These are composition concepts, not claims of shipped products:
+
+| Concept | Composition |
+|---|---|
+| Staff in a Box | Pals or reusable Pal definitions, skills, collaboration arrangements and execution capabilities |
+| Entourage in a Box | Staff in a Box combined with PIOS |
+| Business in a Box | Staff in a Box combined with EIOS |
+
+PIOS supplies the individual's personal intelligence foundation. EIOS supplies
+an institution's intelligence foundation. PAL does not require either. Liquid
+Software is an enabling capability across all three. Neither product composition
+nor a Pal's identity establishes authority, deployment location or access.
+Staff, entourages and businesses may engage independently operating Pals without
+owning, hosting or directly executing them. A staff blueprint can describe desired
+perspectives, collaboration defaults and references to reusable definitions or
+existing Pals. Instantiating a new member, recruiting an established Pal and
+engaging an independent specialist are different actions; a blueprint grants no
+mandate or confidential access. Collaboration descriptions can start as ordinary
+Markdown rather than another required schema.
+
+## Connection to Independent Agents, Free Agents and PAIX
+
+The earlier Independent Agents / Free-Agent Holster concept separates a durable,
+contactable collaborator from replaceable internal logic and imagines work across
+platform and organization boundaries. PAL supplies a lightweight identity and
+definition abstraction for that direction. A Holster can be one runtime serving
+a Pal, not a required PAL component.
+
+| Concept | Complementary contribution |
+|---|---|
+| PAL | Portable identity, definition and continuity |
+| Skills | Reusable methods and capabilities, subject to availability and rights |
+| PAIX | Independent communication and collaboration across boundaries |
+| PIOS | Personal intelligence and context |
+| EIOS | Institutional intelligence and context |
+| Liquid Software | Adaptable software and tools |
+
+PAIX's Human & Agent Interoperability guidance describes an email-native contact
+and fallback path, with policy-controlled negotiation of richer channels. PAL
+does not require PAIX, a public email address, a directory or a communication
+server. A PAIX address is a scoped contact binding that can change while `pal_id`
+persists. Discovery does not confer identity proof, access or permission to send.
+The related Holster descriptions are architectural sources, not evidence that a
+PAL runtime or a negotiated connection is deployed.
+
+The original Holster's proposed minimal requester-data retention is one deployment
+policy, not a universal rule to erase a Pal's permitted continuity. Retain or
+release each source under its actual governing policy. PAL also does not adopt
+Holster-specific CRM, reputation, hosting or payment machinery as requirements.
+An independent Pal can hold authorized relationships with zero, one or several
+PIOS/EIOS environments without becoming a different identity for each.
+
+Primary references for this lineage are the
+[Free-Agent Holster concept](https://github.com/privateaiexchange/paix-examples/blob/main/Independent-Agents.md),
+[PAIX Human & Agent Interoperability guidance](https://github.com/privateaiexchange/paix-spec/blob/main/docs/Human_Agent_Interoperability.md)
+and [Agent Skills format](https://agentskills.io/specification). Their conventions
+inform this proposal; `PAL.md` is not part of the existing Agent Skills standard.
+
+In PIOS, reuse identity/provenance, My System profile information, life-domain
+relevance, instructions, work, Updates and History. Private, privately shared and
+public concern outward information visibility; soft relevance boundaries do not
+invent departmental silos. Actual access, disclosure, spending and source rights
+remain hard boundaries. In EIOS, apply the institution's existing record ownership,
+mandates, separation requirements and governance. Shared meaning need not require
+identical grants or owner relationships.
+
+Personal goals, desired results, progress measures and review are the same
+underlying concepts often called objectives, key results and KPIs in business.
+Use the vocabulary appropriate to the context and reference the same authoritative
+goal/measure records. Do not create competing performance frameworks or treat a
+small set of measures as an exhaustive definition of value.
+
+## Portability and continuity
+
+“When I leave, I'll take my Pals with me” describes the intended human freedom,
+subject to actual control and information rights. Identity continuity is broader
+than permission to copy every associated byte.
+
+| Information | Portable treatment |
+|---|---|
+| Identity, name and permitted definition | Preserve identity; transfer or reference the authorized definition revision |
+| Blueprint and skill resources | Preserve source/version/licence references; include bytes only if redistribution is allowed |
+| Relationships and mandates | Preserve permissible provenance; re-establish destination authority rather than inherit grants |
+| Threads | Preserve identity for continuing conversations; move content only to entitled participants and environments |
+| Permitted history and experience | Retain original actors and source provenance; disclose only the authorized subset |
+| Confidential ecosystem information | Remain with its source owner; authorized references or redacted continuity only |
+| Credentials and runtime/session state | Stay under their separate custody, retention and recovery contracts |
+
+A migration package can be as simple as a definition plus a manifest of permitted
+references. It is not required for ordinary Pal use. It can explicitly record
+included content, authorized references, unavailable or excluded material and
+pending work, without leaking the excluded material's titles or metadata. A
+filtered destination view preserves the original thread ID and coverage where
+authorized; a genuinely new cross-audience conversation has a new thread ID.
+Do not promise a full historical transcript or working session restoration from
+the portable definition alone.
+
+Enduring value resides in the Pal's definition, relationships, instructions,
+commitments, work history and references to governed knowledge. Export or handoff
+can preserve that information without freezing every past runtime forever.
+Preserve authoritative source references, revisions, historical attribution,
+unknown coverage and any pending-operation state required for safe continuation.
+A portable definition is not proof that referenced content is retrievable or
+that session restoration has been tested. Retention/deletion follows the existing
+source policy; replaceable machinery does not authorize deleting evidence.
+
+Reuse existing History and source records. Do not start a second accumulating
+Pal biography, copied knowledge store or independent memory authority. Historical
+work can be associated later through provenance-linked stewardship/relevance
+records; that does not rewrite who performed it. Reported, read/acknowledged and
+decided remain distinct. Fresh executions consult current mandates and source
+work as well as the latest coverage-aware summaries.
+
+## Compatibility and implementation boundary
+
+| Earlier field | PAL representation | Treatment |
+|---|---|---|
+| `agent_id`, `identity.stable_id`, proposed `counterpart_id` | `pal_id` | Preserve adopted identity value; do not confuse a native agent ID with it |
+| `presentation.display_name`, `identity.display_name` | `pal_name` | Preserve readable name; clarify acceptance separately if relevant |
+| Thread `agent_ref` / proposed `counterpart_ref` | `pal_ref` | Same qualified reference value; an adopted unqualified identity uses the explicit scoped legacy reference |
+| Profile `default_thread_ref` / `interaction.default_thread_ref` | `pal_default_thread_id` | Same pointer value; no duplicate pointer |
+| Thread `title` | `thread_name` | Same text initially; native app title untouched |
+| `active_assignment_ref`, embedded `accountability` | Separate assignment records linked by `pal_ref` | Preserve each assignment ID and scope; permit additional assignments |
+| Embedded runtime, session, skill-use and sync observations | Execution/evidence/source records | Keep source attribution; generate readable profile views |
+| Native `agent_id`, `member_id`, `threadId`, `session_id`, `tab_id` | Original field inside namespaced bindings | No blanket search/replace or renumbering |
+
+The [legacy compatibility contract](pal-legacy-identity-compatibility-v0.1.md)
+supplies a versioned schema, complete synthetic fixture and offline reference
+adapter for already adopted unqualified IDs. It retains the literal identity,
+every original source field, assignment IDs and native bindings, using a scoped
+reference instead of silently changing an ID or weakening ordinary PAL IDs.
+It is a derived read-only view of the existing authority, not another master.
+
+Read legacy versions with an explicit versioned adapter. Unknown fields and
+unmapped evidence must be retained or reported, not silently discarded. When
+an old writer only supports one assignment, expose a scoped compatibility view
+or refuse the unsupported write; do not collapse several active assignments
+into one and claim equivalence. Do not maintain two independently editable
+canonical formats. No operational migration is performed by these examples.
+
+A small integration may store just the two Pal fields and attach `pal_ref` and
+`thread_id` to its existing conversation/execution relationships. Add a default
+pointer when General is used. Existing systems may supply the rest. No dedicated
+PAL engine or comprehensive new record framework is required.
+
+The [minimal JSON example](examples/pal-minimal-v0.1.json) and
+[concurrent-assignment example](examples/pal-concurrent-v0.1.json) demonstrate
+this boundary. The latter includes a research-focused Pal doing authorized
+prototyping, two independent representations, and a separately delegated review.
+Its supporting work/assignment/execution fields illustrate existing records;
+they do not create mandatory additional PAL schemas.
+
+Schema validity is only structural. Integration verification separately covers
+stable identity resolution, authoritative source ownership, access/disclosure,
+default-scope consistency, operation reconciliation and actual recoverability.
+The synthetic fixtures and attribute review are design evidence, not live
+adapter conformance or operational activation.
+
+For an environment without `PAL.md` support, explicitly load the file as task
+context and bind its identity to existing thread/execution records through the
+environment's supported configuration. Do not assume filename discovery, install
+scripts, change global instructions or issue credentials merely by importing it.
+Its prose remains subordinate to current governing instructions and actual
+mandates. Referenced sources retain their own authority; untrusted definitions
+are not permission to execute embedded commands or follow arbitrary links.
+
+**Skills define how. Pals define who. Threads provide continuity of work. Agents
+provide execution capacity. Intelligence ecosystems provide context.**

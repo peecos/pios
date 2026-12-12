@@ -6,6 +6,7 @@ import unittest
 from urllib.parse import unquote, urlsplit
 
 from test_core_app_documentation import ROOT, anchors, normalized, parse_html
+from public_document_privacy import assert_public_profile
 
 
 MEMORY = "docs/cognitive-memory-source-discovery-and-derived-representations-v0.1.md"
@@ -207,9 +208,9 @@ class PIOS20EnrichmentTests(unittest.TestCase):
     def test_new_public_material_excludes_private_evidence_and_raw_shares(self):
         for relative in (APPLE, NOTICE, CANDIDATES):
             text = read(relative)
-            for marker in ("/Users/", "~/", "owner_valto", "valto-agents-vm", "ValtoAI/", "chatgpt.com/share/", "25,066", "45,566"):
-                with self.subTest(path=relative, marker=marker):
-                    self.assertNotIn(marker, text)
+            with self.subTest(path=relative):
+                assert_public_profile(self, text, exclude_measurements=True)
+                self.assertNotIn("chatgpt.com/share/", text)
 
     def test_package_links_and_fragments_resolve(self):
         for relative in (MEMORY, INTEGRATION, APPLE, NOTICE, CANDIDATES, COMPATIBILITY):

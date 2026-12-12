@@ -1,0 +1,164 @@
+{
+  "notice": "Entirely synthetic. No real agent, thread, binding or adoption is represented.",
+  "profile_links": [
+    {
+      "owner_ref": "example:owner",
+      "agent_id": "example:agent-one",
+      "default_thread_ref": "urn:uuid:10000000-0000-4000-8000-000000000001"
+    },
+    {
+      "owner_ref": "example:owner",
+      "agent_id": "example:agent-two",
+      "default_thread_ref": "urn:uuid:10000000-0000-4000-8000-000000000002"
+    }
+  ],
+  "threads": [
+    {
+      "schema_version": "0.1",
+      "thread_id": "urn:uuid:10000000-0000-4000-8000-000000000001",
+      "owner_ref": "example:owner",
+      "canonical_source_ref": "example:governed-thread-store",
+      "revision": 1,
+      "kind": "general",
+      "title": "General",
+      "agent_ref": "example:agent-one",
+      "adoption_state": "proposed",
+      "lifecycle": "open",
+      "provenance": {
+        "created_at": "2026-12-08T00:00:00Z",
+        "modified_at": "2026-12-08T00:00:00Z",
+        "modified_by_ref": "example:fixture-author",
+        "evidence_refs": [
+          "example:synthetic-fixture-only"
+        ]
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "thread_id": "urn:uuid:10000000-0000-4000-8000-000000000002",
+      "owner_ref": "example:owner",
+      "canonical_source_ref": "example:governed-thread-store",
+      "revision": 1,
+      "kind": "general",
+      "title": "General",
+      "agent_ref": "example:agent-two",
+      "adoption_state": "proposed",
+      "lifecycle": "open",
+      "provenance": {
+        "created_at": "2026-12-08T00:00:00Z",
+        "modified_at": "2026-12-08T00:00:00Z",
+        "modified_by_ref": "example:fixture-author",
+        "evidence_refs": [
+          "example:synthetic-fixture-only"
+        ]
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "thread_id": "urn:uuid:10000000-0000-4000-8000-000000000003",
+      "owner_ref": "example:owner",
+      "canonical_source_ref": "example:governed-thread-store",
+      "revision": 1,
+      "kind": "focused",
+      "title": "Prepare the workshop",
+      "agent_ref": "example:agent-one",
+      "adoption_state": "proposed",
+      "lifecycle": "open",
+      "provenance": {
+        "created_at": "2026-12-08T00:00:00Z",
+        "modified_at": "2026-12-08T00:00:00Z",
+        "modified_by_ref": "example:fixture-author",
+        "evidence_refs": [
+          "example:synthetic-fixture-only"
+        ]
+      },
+      "work_refs": [
+        "example:work-one",
+        "example:work-two"
+      ],
+      "origin_refs": [
+        "example:message-in-general"
+      ],
+      "related_threads": [
+        {
+          "relation": "continued_from",
+          "thread_ref": "urn:uuid:10000000-0000-4000-8000-000000000001",
+          "evidence_ref": "example:owner-continuation"
+        }
+      ],
+      "execution_refs": [
+        "example:execution-one",
+        "example:execution-two"
+      ],
+      "surface_bindings": [
+        {
+          "application": "terminal-ui",
+          "namespace_ref": "example:terminal-installation-one",
+          "native_ids": {
+            "workspace_id": "w1",
+            "tab_id": "w1:t7",
+            "pane_id": "w1:p7"
+          },
+          "mapping_state": "proposed",
+          "projection": "unknown",
+          "observed_at": "2026-12-08T00:00:00Z",
+          "evidence_refs": [
+            "example:synthetic-terminal-observation"
+          ]
+        },
+        {
+          "application": "conversation-app",
+          "namespace_ref": "example:conversation-installation-one",
+          "native_ids": {
+            "member_id": "member-41",
+            "conversation_id": "conversation-6",
+            "thread_id": "native-thread-12"
+          },
+          "mapping_state": "proposed",
+          "projection": "unknown",
+          "observed_at": "2026-12-08T00:00:00Z",
+          "evidence_refs": [
+            "example:synthetic-chat-observation"
+          ]
+        }
+      ],
+      "view_states": [
+        {
+          "viewer_ref": "example:owner",
+          "surface_ref": "example:conversation-installation-one",
+          "pin_state": "pinned",
+          "revision": 1,
+          "changed_at": "2026-12-08T00:00:00Z",
+          "change_ref": "example:pin-preference"
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "thread_id": "urn:uuid:10000000-0000-4000-8000-000000000004",
+      "owner_ref": "example:owner",
+      "canonical_source_ref": "example:governed-thread-store",
+      "revision": 1,
+      "kind": "shared",
+      "title": "Workshop review",
+      "agent_ref": "example:agent-two",
+      "adoption_state": "proposed",
+      "lifecycle": "open",
+      "provenance": {
+        "created_at": "2026-12-08T00:00:00Z",
+        "modified_at": "2026-12-08T00:00:00Z",
+        "modified_by_ref": "example:fixture-author",
+        "evidence_refs": [
+          "example:synthetic-fixture-only"
+        ]
+      },
+      "participant_refs": [
+        "example:agent-one",
+        "example:owner"
+      ],
+      "work_refs": [
+        "example:work-one"
+      ]
+    }
+  ]
+}

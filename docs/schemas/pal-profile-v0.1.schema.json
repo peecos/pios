@@ -1,0 +1,663 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pal:profile:0.1",
+  "description": "Minimal identity with optional descriptive and reference fields.",
+  "type": "object",
+  "properties": {
+    "pal_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+      "description": "Persistent Pal identity; preserve its value through names, formats and execution changes.",
+      "x-information-role": "primary",
+      "x-interpretation": "deterministic",
+      "not": {
+        "pattern": "\\s"
+      }
+    },
+    "pal_name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Human-readable name; mutable and not an identity key.",
+      "x-information-role": "primary",
+      "x-interpretation": "descriptive"
+    },
+    "pal_profile": {
+      "type": "object",
+      "properties": {
+        "working_principles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "description": "Primary working approach, normally written in PAL.md. Descriptive principles do not replace mandates, source rights or governing instructions.",
+          "x-information-role": "primary",
+          "x-interpretation": "descriptive"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Primary purpose; optional and evolving.",
+          "x-information-role": "primary",
+          "x-interpretation": "descriptive"
+        },
+        "primary_roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Descriptive guidance, not an exclusive constraint.",
+            "x-information-role": "primary",
+            "x-interpretation": "descriptive"
+          },
+          "uniqueItems": true,
+          "description": "Main job functions or expert perspectives, not exclusive occupations."
+        },
+        "role_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+            "description": "Reference to an existing authoritative record.",
+            "x-information-role": "reference",
+            "x-interpretation": "deterministic",
+            "not": {
+              "pattern": "\\s"
+            }
+          },
+          "uniqueItems": true,
+          "description": "Optional role catalog references; catalog membership is not required."
+        },
+        "standing_responsibilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Descriptive guidance, not an exclusive constraint.",
+            "x-information-role": "primary",
+            "x-interpretation": "descriptive"
+          },
+          "uniqueItems": true,
+          "description": "Primary continuing responsibilities; explicit commitments live in work records."
+        },
+        "typical_deliverables": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Descriptive guidance, not an exclusive constraint.",
+            "x-information-role": "primary",
+            "x-interpretation": "descriptive"
+          },
+          "uniqueItems": true,
+          "description": "Typical contributions, not an exhaustive output contract."
+        },
+        "expertise": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Descriptive guidance, not an exclusive constraint.",
+            "x-information-role": "primary",
+            "x-interpretation": "descriptive"
+          },
+          "uniqueItems": true,
+          "description": "Areas of particular focus; not a capability ceiling or verified credential."
+        },
+        "typical_skills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "skill_ref": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+                "description": "Existing skill definition.",
+                "x-information-role": "reference",
+                "x-interpretation": "deterministic",
+                "not": {
+                  "pattern": "\\s"
+                }
+              },
+              "focus": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Why this skill is typically useful.",
+                "x-information-role": "primary",
+                "x-interpretation": "descriptive"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Skill emphasis; availability and usage are separate evidence.",
+            "required": [
+              "skill_ref"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Non-exclusive skill emphasis."
+        },
+        "typical_tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tool_ref": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+                "description": "Tool definition or catalog entry.",
+                "x-information-role": "reference",
+                "x-interpretation": "deterministic",
+                "not": {
+                  "pattern": "\\s"
+                }
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Typical use.",
+                "x-information-role": "primary",
+                "x-interpretation": "descriptive"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Tool preference, not proof of effective access.",
+            "required": [
+              "tool_ref"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Typical tools; selected per task."
+        },
+        "persona": {
+          "type": "object",
+          "properties": {
+            "archetype": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Optional playful recognition cue; not biography or intelligence.",
+              "x-information-role": "primary",
+              "x-interpretation": "descriptive"
+            },
+            "tone": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Typical tone, adaptable to the situation.",
+              "x-information-role": "primary",
+              "x-interpretation": "descriptive"
+            },
+            "humor": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Typical humor preference.",
+              "x-information-role": "primary",
+              "x-interpretation": "descriptive"
+            },
+            "verbosity": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Typical detail level, adaptable to task and instruction.",
+              "x-information-role": "primary",
+              "x-interpretation": "descriptive"
+            },
+            "challenge_style": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Typical way to question assumptions.",
+              "x-information-role": "primary",
+              "x-interpretation": "descriptive"
+            },
+            "fictional_quirk": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Explicit fiction for entertainment, not a factual personal history.",
+              "x-information-role": "primary",
+              "x-interpretation": "descriptive"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Optional persona; all details are descriptive."
+        },
+        "preferred_interaction": {
+          "type": "object",
+          "properties": {
+            "default_mode": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Typical mode; actual mode contract and mandate govern actions.",
+              "x-information-role": "primary",
+              "x-interpretation": "descriptive"
+            },
+            "interfaces": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Descriptive guidance, not an exclusive constraint.",
+                "x-information-role": "primary",
+                "x-interpretation": "descriptive"
+              },
+              "uniqueItems": true,
+              "description": "Preferred interfaces; not proof of configuration or activation."
+            },
+            "voice_style": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Optional voice presentation preference, not an identity type.",
+              "x-information-role": "primary",
+              "x-interpretation": "descriptive"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Adaptable interaction preferences."
+        },
+        "preferred_execution": {
+          "type": "object",
+          "properties": {
+            "location_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+                "description": "Reference to an existing authoritative record.",
+                "x-information-role": "reference",
+                "x-interpretation": "deterministic",
+                "not": {
+                  "pattern": "\\s"
+                }
+              },
+              "uniqueItems": true,
+              "description": "Preferred locations, not identity or actual placement."
+            },
+            "runtime_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+                "description": "Reference to an existing authoritative record.",
+                "x-information-role": "reference",
+                "x-interpretation": "deterministic",
+                "not": {
+                  "pattern": "\\s"
+                }
+              },
+              "uniqueItems": true,
+              "description": "Preferred runtime definitions, not currently running processes."
+            },
+            "model_selection": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Descriptive guidance, not an exclusive constraint.",
+                "x-information-role": "primary",
+                "x-interpretation": "descriptive"
+              },
+              "uniqueItems": true,
+              "description": "Per-task routing guidance; not fixed model or intelligence tier."
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Why these defaults are useful.",
+              "x-information-role": "primary",
+              "x-interpretation": "descriptive"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Preferences; current bindings belong to executions."
+        },
+        "life_domain_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+            "description": "Reference to an existing authoritative record.",
+            "x-information-role": "reference",
+            "x-interpretation": "deterministic",
+            "not": {
+              "pattern": "\\s"
+            }
+          },
+          "uniqueItems": true,
+          "description": "Primary relevance lenses in an existing catalog, not access silos."
+        },
+        "responsibility_orientation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Primary horizontal, vertical or mixed focus; open descriptive vocabulary.",
+          "x-information-role": "primary",
+          "x-interpretation": "descriptive"
+        },
+        "relationship_style": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Typical availability and relationship, not hierarchy or permanent process state.",
+          "x-information-role": "primary",
+          "x-interpretation": "descriptive"
+        },
+        "learning_goals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Descriptive guidance, not an exclusive constraint.",
+            "x-information-role": "primary",
+            "x-interpretation": "descriptive"
+          },
+          "uniqueItems": true,
+          "description": "Descriptive improvement aims; commitments belong to existing goals/work."
+        },
+        "success_indicators": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Descriptive guidance, not an exclusive constraint.",
+            "x-information-role": "primary",
+            "x-interpretation": "descriptive"
+          },
+          "uniqueItems": true,
+          "description": "Relevant guidance about value, not exhaustive measures or enforceable targets."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Optional descriptive definition; no section is mandatory.",
+      "x-interpretation": "descriptive",
+      "x-information-role": "primary"
+    },
+    "pal_default_thread_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+      "description": "Optional pointer to this Pal’s General in the governing relationship scope.",
+      "x-information-role": "reference",
+      "x-interpretation": "deterministic",
+      "not": {
+        "pattern": "\\s"
+      }
+    },
+    "instruction_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+        "description": "Reference to an existing authoritative record.",
+        "x-information-role": "reference",
+        "x-interpretation": "deterministic",
+        "not": {
+          "pattern": "\\s"
+        }
+      },
+      "uniqueItems": true,
+      "description": "Existing authoritative instruction sources, including technical guidance as appropriate.",
+      "x-interpretation": "deterministic",
+      "x-information-role": "reference"
+    },
+    "context_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+        "description": "Reference to an existing authoritative record.",
+        "x-information-role": "reference",
+        "x-interpretation": "deterministic",
+        "not": {
+          "pattern": "\\s"
+        }
+      },
+      "uniqueItems": true,
+      "description": "Existing relevant information; relevance is not access.",
+      "x-interpretation": "deterministic",
+      "x-information-role": "reference"
+    },
+    "governance_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+        "description": "Reference to an existing authoritative record.",
+        "x-information-role": "reference",
+        "x-interpretation": "deterministic",
+        "not": {
+          "pattern": "\\s"
+        }
+      },
+      "uniqueItems": true,
+      "description": "Applicable mandates, authority, grants, spending/disclosure and ownership sources; checked at action time.",
+      "x-interpretation": "deterministic",
+      "x-information-role": "reference"
+    },
+    "history_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+        "description": "Reference to an existing authoritative record.",
+        "x-information-role": "reference",
+        "x-interpretation": "deterministic",
+        "not": {
+          "pattern": "\\s"
+        }
+      },
+      "uniqueItems": true,
+      "description": "Existing History/query sources, not another accumulating biography.",
+      "x-interpretation": "deterministic",
+      "x-information-role": "reference"
+    },
+    "goal_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+        "description": "Reference to an existing authoritative record.",
+        "x-information-role": "reference",
+        "x-interpretation": "deterministic",
+        "not": {
+          "pattern": "\\s"
+        }
+      },
+      "uniqueItems": true,
+      "description": "Existing personal goals/results/progress measures, including OKR/KPI terminology mappings.",
+      "x-interpretation": "deterministic",
+      "x-information-role": "reference"
+    },
+    "outcome_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+        "description": "Reference to an existing authoritative record.",
+        "x-information-role": "reference",
+        "x-interpretation": "deterministic",
+        "not": {
+          "pattern": "\\s"
+        }
+      },
+      "uniqueItems": true,
+      "description": "Existing outcome and portfolio associations, preserving original attribution.",
+      "x-interpretation": "deterministic",
+      "x-information-role": "reference"
+    },
+    "record_type": {
+      "const": "pal.profile",
+      "description": "Optional record discriminator; storage may supply it.",
+      "x-interpretation": "deterministic",
+      "x-information-role": "primary"
+    },
+    "schema_version": {
+      "const": "0.1",
+      "description": "Optional format version; external contract may supply it.",
+      "x-interpretation": "deterministic",
+      "x-information-role": "primary"
+    },
+    "schema_ref": {
+      "const": "urn:pal:profile:0.1",
+      "description": "Reference to this supplied schema, not a promise of network resolution.",
+      "x-interpretation": "deterministic",
+      "x-information-role": "reference"
+    },
+    "owner_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+      "description": "Compatibility envelope: owner of this source record under its existing contract. Not an inseparable owner of the Pal, its affiliations, or all associated information. Prefer external relationship records for new portable definitions.",
+      "deprecated": true,
+      "x-information-role": "reference",
+      "x-interpretation": "deterministic",
+      "not": {
+        "pattern": "\\s"
+      }
+    },
+    "canonical_source_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+      "description": "Authoritative definition home, when carried in this record.",
+      "x-information-role": "reference",
+      "x-interpretation": "deterministic",
+      "not": {
+        "pattern": "\\s"
+      }
+    },
+    "definition_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+      "description": "Optional reference to the authoritative PAL.md or equivalent definition revision. A location is not the Pal identity.",
+      "x-information-role": "reference",
+      "x-interpretation": "deterministic",
+      "not": {
+        "pattern": "\\s"
+      }
+    },
+    "origin_blueprint_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+      "description": "Optional exact blueprint-version origin for this individual; does not convey blueprint identity, history or authority to the Pal.",
+      "x-information-role": "reference",
+      "x-interpretation": "deterministic",
+      "not": {
+        "pattern": "\\s"
+      }
+    },
+    "relationship_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+        "not": {
+          "pattern": "\\s"
+        }
+      },
+      "description": "Optional pointers to governed stewardship, ownership or affiliation relationships; their source records define scope and validity. A disclosed view includes only permitted references.",
+      "x-information-role": "reference",
+      "x-interpretation": "deterministic"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Record revision when not supplied by the existing store.",
+      "x-interpretation": "deterministic",
+      "x-information-role": "primary"
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "modified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "author_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+          "description": "Actual author; not the identity merely represented.",
+          "x-information-role": "reference",
+          "x-interpretation": "deterministic",
+          "not": {
+            "pattern": "\\s"
+          }
+        },
+        "change_reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Reason for revision.",
+          "x-information-role": "primary",
+          "x-interpretation": "descriptive"
+        },
+        "previous_version_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+          "description": "Previous version in its source.",
+          "x-information-role": "reference",
+          "x-interpretation": "deterministic",
+          "not": {
+            "pattern": "\\s"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+            "description": "Reference to an existing authoritative record.",
+            "x-information-role": "reference",
+            "x-interpretation": "deterministic",
+            "not": {
+              "pattern": "\\s"
+            }
+          },
+          "uniqueItems": true,
+          "description": "Source evidence, instructions and decisions."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Optional envelope provenance; existing store may supply it.",
+      "x-interpretation": "deterministic",
+      "x-information-role": "primary"
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+        "not": {
+          "pattern": "\\s"
+        }
+      },
+      "description": "Optional namespaced additions under their declared contracts.",
+      "x-interpretation": "deterministic",
+      "x-information-role": "primary"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "pal_id",
+    "pal_name"
+  ],
+  "title": "PAL optional profile reference format v0.1"
+}

@@ -1,0 +1,254 @@
+{
+  "record_type": "pal.legacy-identity-view",
+  "schema_version": "0.1",
+  "source_namespace_ref": "example:legacy-identity-authority",
+  "source_record_ref": "example:legacy-profile@2",
+  "source_record": {
+    "schema_version": "0.1",
+    "agent_id": "agent_40000000-0000-4000-8000-000000000001",
+    "owner_ref": "example:owner",
+    "revision": "2",
+    "canonical_source_ref": "example:profile-001",
+    "purpose": "Provide research and evidence synthesis across the owner's work.",
+    "adoption_state": "adopted",
+    "operation_state": "enabled",
+    "presentation": {
+      "display_name": "Personal Assistant",
+      "name_state": "accepted",
+      "name_decision_ref": "example:name-decision",
+      "description": "Synthetic research and evidence peer.",
+      "personality": "Curious, concise and comfortable stating uncertainty."
+    },
+    "responsibility": {
+      "role_refs": [
+        "example:role-researcher"
+      ],
+      "orientation": "horizontal",
+      "expertise_refs": [
+        "example:expertise-evidence-synthesis"
+      ],
+      "duties": [
+        "Compare claims and preserve source uncertainty."
+      ],
+      "deliverables": [
+        "Source-linked assessments."
+      ]
+    },
+    "life_domain_refs": [
+      "example:domain-work",
+      "example:domain-learning"
+    ],
+    "visibility": "background",
+    "contact_pattern": "on_demand",
+    "lifespan": "continuing",
+    "interaction_modes": [
+      "advisory",
+      "coordinated_execution"
+    ],
+    "interfaces": [
+      "text",
+      "voice"
+    ],
+    "skills": [
+      {
+        "skill_ref": "example:skill-source-review",
+        "emphasis": "primary",
+        "evidence_refs": [
+          "example:skill-application-evidence"
+        ]
+      }
+    ],
+    "typical_tool_refs": [
+      "example:tool-retrieval"
+    ],
+    "skill_usage_evidence_refs": [
+      "example:bounded-skill-usage-report"
+    ],
+    "deployment": {
+      "system_role": "independent_consumer",
+      "preferred_location_ref": "example:host-a",
+      "capability_evidence_refs": [
+        "example:runtime-capability-check"
+      ]
+    },
+    "accountability": {
+      "assignment_ref": "example:assignment-001",
+      "accountable_party_ref": "example:team-001",
+      "mandate_ref": "example:owner-mandate",
+      "scope_ref": "example:research-scope",
+      "composition": "coordinated_team",
+      "coordination_ref": "example:team-coordination-contract",
+      "members": [
+        {
+          "execution_ref": "example:execution-a",
+          "responsibility": "Coordinate and integrate the assessment.",
+          "scope_ref": "example:integration-scope",
+          "writer_assignment_refs": [
+            "example:assessment-writer"
+          ]
+        },
+        {
+          "execution_ref": "example:execution-b",
+          "responsibility": "Review source evidence.",
+          "scope_ref": "example:source-review-scope"
+        }
+      ]
+    },
+    "runtime_observation": {
+      "state": "running",
+      "observed_at": "2026-01-15T12:00:00Z",
+      "evidence_ref": "example:team-observation",
+      "coverage_ref": "example:observed-members"
+    },
+    "execution_bindings": [
+      {
+        "execution_ref": "example:execution-a",
+        "assignment_ref": "example:assignment-001",
+        "runtime_id": "example-runtime-a",
+        "session_id": "example-session-a",
+        "harness": "Example harness",
+        "host_ref": "example:host-a",
+        "provider": "Example provider",
+        "model": "Example model",
+        "observation": {
+          "state": "running",
+          "observed_at": "2026-01-15T12:00:00Z",
+          "evidence_ref": "example:execution-observation-a"
+        }
+      },
+      {
+        "execution_ref": "example:execution-b",
+        "assignment_ref": "example:assignment-001",
+        "runtime_id": "example-runtime-b",
+        "session_id": "example-session-b",
+        "harness": "Example harness",
+        "host_ref": "example:host-b",
+        "provider": "Example provider",
+        "model": "Example model",
+        "observation": {
+          "state": "running",
+          "observed_at": "2026-01-15T12:00:00Z",
+          "evidence_ref": "example:execution-observation-b"
+        }
+      }
+    ],
+    "governance": {
+      "policy_refs": [
+        "example:owner-policy"
+      ],
+      "effective_grant_evidence_refs": [
+        "example:scoped-grant-observation"
+      ],
+      "source_scope_refs": [
+        "example:research-sources"
+      ],
+      "outward_identity_policy_refs": [
+        "example:disclosure-policy"
+      ]
+    },
+    "runtime_documents": [
+      {
+        "kind": "AGENTS.md",
+        "source_ref": "example:shared-instructions",
+        "source_revision": "4",
+        "runtime_copies": [
+          {
+            "target_ref": "example:host-a-instructions",
+            "source_revision": "4",
+            "sync_state": "current",
+            "observed_at": "2026-01-15T11:50:00Z",
+            "evidence_ref": "example:sync-check"
+          }
+        ]
+      }
+    ],
+    "continuity": {
+      "history_refs": [
+        "example:shared-history"
+      ],
+      "coverage_cursors": [
+        {
+          "source_ref": "example:shared-history",
+          "position": "example:event-008",
+          "covered_at": "2026-01-15T11:40:00Z",
+          "evidence_ref": "example:coverage-record"
+        }
+      ],
+      "open_work_refs": [
+        "example:assessment"
+      ],
+      "pending_operation_refs": [
+        "example:operation-pending-reconciliation"
+      ]
+    },
+    "work_associations": [
+      {
+        "work_ref": "example:earlier-assessment",
+        "relation": "portfolio_relevance",
+        "state": "proposed",
+        "source_ref": "example:earlier-work-record",
+        "original_execution_ref": "example:original-executor-record",
+        "evidence_ref": "example:association-rationale",
+        "associated_at": "2026-01-15T11:30:00Z"
+      }
+    ],
+    "outcomes": {
+      "objective_refs": [
+        "example:decision-quality-objective"
+      ],
+      "metric_refs": [
+        "example:source-coverage-metric"
+      ],
+      "evidence_refs": [
+        "example:quality-review"
+      ]
+    },
+    "provenance": {
+      "created_at": "2026-01-14T10:00:00Z",
+      "modified_at": "2026-01-15T11:00:00Z",
+      "modified_by_ref": "example:owner",
+      "change_reason": "Synthetic adoption and coordinated execution example.",
+      "previous_revision_ref": "example:profile-001-revision-1",
+      "adoption_decision_ref": "example:adoption-decision"
+    },
+    "extensions": {
+      "example:synthetic": true,
+      "example:unmapped-source-metadata": {
+        "future_format": {
+          "values": [
+            null,
+            false,
+            0,
+            "",
+            {
+              "literal": "unchanged"
+            }
+          ]
+        },
+        "native_bindings": {
+          "conversation_id": "conversation-existing-9",
+          "agent_id": "native-agent-4"
+        },
+        "pending_operations": [
+          {
+            "operation_id": "operation-existing-3",
+            "state": "outcome_unknown"
+          }
+        ]
+      }
+    }
+  },
+  "field_map": {
+    "pal_id": "/agent_id",
+    "pal_name": "/presentation/display_name"
+  },
+  "pal": {
+    "pal_id": "agent_40000000-0000-4000-8000-000000000001",
+    "pal_name": "Personal Assistant"
+  },
+  "pal_ref": {
+    "source_namespace_ref": "example:legacy-identity-authority",
+    "pal_id": "agent_40000000-0000-4000-8000-000000000001"
+  },
+  "source_schema_ref": "urn:pios:reference:persistent-agent-profile:0.1"
+}

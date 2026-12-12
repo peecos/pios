@@ -72,7 +72,8 @@
         }
       },
       "required": [],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "Purpose, professional focus and accountability, not a fixed intelligence level or exclusive competence."
     },
     "life_domain_refs": {
       "$ref": "#/$defs/references"
@@ -102,6 +103,14 @@
     },
     "planned_end_at": {
       "$ref": "#/$defs/timestamp"
+    },
+    "default_thread_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$",
+      "description": "Optional stable Agent Thread reference. The adopted conversation-enabled profile resolves it to its General thread with the same owner and agent; apps and native sessions have separate bindings. Omit until assigned. Cross-record consistency is checked by the adopting implementation.",
+      "not": {
+        "pattern": "\\s"
+      }
     },
     "interaction_modes": {
       "type": "array",
@@ -136,7 +145,8 @@
         "$ref": "#/$defs/skill"
       },
       "minItems": 0,
-      "uniqueItems": true
+      "uniqueItems": true,
+      "description": "Typical emphasis and evidence references, not an exclusive skill list or capability ceiling."
     },
     "typical_tool_refs": {
       "$ref": "#/$defs/references"
@@ -180,7 +190,8 @@
         "$ref": "#/$defs/execution_binding"
       },
       "minItems": 0,
-      "uniqueItems": true
+      "uniqueItems": true,
+      "description": "Actual execution provenance. Model and configuration may vary by task, session or execution segment under the same persistent identity; capability observations retain that execution scope."
     },
     "governance": {
       "type": "object",
@@ -254,13 +265,16 @@
       "type": "object",
       "properties": {
         "objective_refs": {
-          "$ref": "#/$defs/references"
+          "$ref": "#/$defs/references",
+          "description": "References to PIOS goals or intended outcomes; objective is the business synonym."
         },
         "key_result_refs": {
-          "$ref": "#/$defs/references"
+          "$ref": "#/$defs/references",
+          "description": "References to selected targets or success criteria linked to goals; key result is the business synonym."
         },
         "metric_refs": {
-          "$ref": "#/$defs/references"
+          "$ref": "#/$defs/references",
+          "description": "References to progress, quality or service measures. Selected ongoing indicators may be called KPIs; a measure is not automatically a target."
         },
         "evidence_refs": {
           "$ref": "#/$defs/references"
@@ -270,7 +284,8 @@
         }
       },
       "required": [],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "Existing PIOS goals, targets, success measures and reviews. OKR/KPI are contextual business vocabulary for these same records."
     },
     "provenance": {
       "$ref": "#/$defs/provenance"
@@ -862,7 +877,8 @@
             ]
           }
         }
-      ]
+      ],
+      "description": "Optional identity presentation and style. No name or persona characteristic implies or limits intelligence, reasoning depth, creativity or skill capacity."
     },
     "provenance": {
       "type": "object",
