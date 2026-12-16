@@ -1,0 +1,70 @@
+{
+  "notice": "Fictional teaching data. Shows how executions are bound to a Pal, which definition revision each received, how each opened, and what it saw as its own work. Not runtime authorization; field names other than pal_id/pal_name are illustrative existing records.",
+  "pal": {
+    "pal_id": "urn:uuid:20000000-0000-4000-8000-000000000001",
+    "pal_name": "Rowan",
+    "definition_ref": "example:rowan-definition@4",
+    "revision": 4,
+    "definition_sha256": "3f2a9c1e8b7d6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f"
+  },
+  "threads": [
+    {"thread_id": "urn:uuid:30000000-0000-4000-8000-000000000001", "pal_ref": "urn:uuid:20000000-0000-4000-8000-000000000001", "thread_name": "General", "kind": "general"},
+    {"thread_id": "urn:uuid:30000000-0000-4000-8000-000000000002", "pal_ref": "urn:uuid:20000000-0000-4000-8000-000000000001", "thread_name": "Compare evidence", "kind": "focused"},
+    {"thread_id": "urn:uuid:30000000-0000-4000-8000-000000000003", "pal_ref": "urn:uuid:20000000-0000-4000-8000-000000000001", "thread_name": "Interview plan", "kind": "focused"}
+  ],
+  "executions": [
+    {
+      "execution_id": "example:execution-evidence",
+      "represents_pal_ref": "urn:uuid:20000000-0000-4000-8000-000000000001",
+      "thread_ref": "urn:uuid:30000000-0000-4000-8000-000000000002",
+      "host_label": "host-a",
+      "session_namespace_ref": "example:provider-a-installation",
+      "native_session_id": "session-21",
+      "presentation_bindings": [
+        {"namespace_ref": "example:herdr-installation-a", "workspace": "w1", "tab": "w1:t2", "pane": "w1:p3", "label": "Rowan › Compare evidence"}
+      ],
+      "write_scope_refs": ["example:brief-source"],
+      "definition_delivery": {"mechanism": "launch", "revision": 4, "definition_sha256": "3f2a9c1e8b7d6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f", "delivered_at": "2026-12-16T09:00:00Z"},
+      "receipt": {"received_revision": 4, "received_sha256": "3f2a9c1e8b7d6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f", "recorded_at": "2026-12-16T09:00:02Z"},
+      "opening_identification": "I'm Rowan, research collaborator · rev 4 (3f2a9c1) · host-a. Purpose: compare choices and make evidence and uncertainty visible. This session: the evidence brief in Compare evidence.",
+      "own_work_snapshot": []
+    },
+    {
+      "execution_id": "example:execution-interview",
+      "represents_pal_ref": "urn:uuid:20000000-0000-4000-8000-000000000001",
+      "thread_ref": "urn:uuid:30000000-0000-4000-8000-000000000003",
+      "host_label": "host-b",
+      "session_namespace_ref": "example:provider-b-installation",
+      "native_session_id": "session-4",
+      "presentation_bindings": [
+        {"namespace_ref": "example:herdr-installation-b", "workspace": "w2", "tab": "w2:t1", "pane": "w2:p1", "label": "Rowan › Interview plan"}
+      ],
+      "write_scope_refs": ["example:interview-guide"],
+      "definition_delivery": {"mechanism": "launch", "revision": 4, "definition_sha256": "3f2a9c1e8b7d6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f", "delivered_at": "2026-12-16T10:30:00Z"},
+      "receipt": {"received_revision": 4, "received_sha256": "3f2a9c1e8b7d6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f", "recorded_at": "2026-12-16T10:30:01Z"},
+      "opening_identification": "Rowan › Interview plan · host-b · rev 4 (3f2a9c1). Related: Compare evidence (host-a) is drafting the evidence brief.",
+      "own_work_snapshot": [
+        {"thread_ref": "urn:uuid:30000000-0000-4000-8000-000000000002", "thread_name": "Compare evidence", "status": "in_progress", "host_label": "host-a", "writer_execution_ref": "example:execution-evidence", "latest_outcome_ref": "example:outcome-draft-brief"}
+      ]
+    },
+    {
+      "execution_id": "example:execution-unbound",
+      "represents_pal_ref": null,
+      "thread_ref": null,
+      "host_label": "host-b",
+      "session_namespace_ref": "example:provider-b-installation",
+      "native_session_id": "session-5",
+      "presentation_bindings": [
+        {"namespace_ref": "example:herdr-installation-b", "workspace": "w2", "tab": "w2:t2", "pane": "w2:p2", "label": "Rowan"}
+      ],
+      "write_scope_refs": [],
+      "definition_delivery": null,
+      "receipt": null,
+      "opening_identification": "No Pal binding or definition revision was received for this session. Working as a technical agent only; the tab label alone does not make this session Rowan.",
+      "own_work_snapshot": []
+    }
+  ],
+  "helpers": [
+    {"execution_id": "example:helper-citation-check", "started_by_execution_ref": "example:execution-evidence", "on_behalf_of_pal_ref": "urn:uuid:20000000-0000-4000-8000-000000000001", "is_pal": false}
+  ]
+}

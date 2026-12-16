@@ -450,6 +450,88 @@ records; that does not rewrite who performed it. Reported, read/acknowledged and
 decided remain distinct. Fresh executions consult current mandates and source
 work as well as the latest coverage-aware summaries.
 
+## Executions: binding, identification and own work
+
+A technical execution represents a Pal only through an explicit binding. Names,
+folders, tab labels, hosts, providers and model choices never establish identity.
+
+| Element | What it records |
+|---|---|
+| Execution binding | `pal_ref` ↔ execution (session namespace, native session, host label), its assignment or scope, and since when. Held by the definition authority or an existing execution record |
+| Definition delivery | One exact definition revision (identity, revision, content hash) supplied at launch or per operation through the environment's supported configuration |
+| Receipt | Which revision and hash the execution actually received. Delivered is not the same as followed; observed adherence is recorded separately |
+| Attribution | Outputs, messages and work carry `pal_ref` and `execution_id`. Relayed work also names its actual origin: the Pal, execution, thread or scheduled job that started it |
+
+- **Precedence.** Governing instructions and hard constraints come first, then
+  mandates and grants, then the definition. A definition never grants access.
+- **Edits are not hot-swapped** into a running native session. A new revision
+  reaches the next operation, the next launch or resume, or an explicit logged
+  update that names the new revision.
+- **Resume re-delivers.** A resumed or restored session receives the current
+  revision again and records a new receipt; its earlier conversation keeps its
+  original provenance.
+- **Helpers act on behalf.** Sub-agents and workers started by a Pal's execution
+  carry its `pal_ref` in attribution. They are not Pals.
+- **No global copy.** Do not place an individual definition in machine-wide or
+  tool-wide instructions, and do not create a second editable copy. Delivery
+  copies are generated, hash-checked and disposable.
+
+### Opening identification
+
+An execution started for a Pal opens by stating who it is and what it received,
+so a wrong or missing binding is visible immediately.
+
+- **New Pal, or its first execution:** name and role, definition revision and short
+  hash, host or environment, one line of purpose, and the scope of this session.
+- **Existing Pal in a new thread or on another host:** one header line such as
+  `Rowan › Interview plan · host-b · rev 4 (3f2a9c1)`, followed by one line about
+  the Pal's related active work.
+- **No binding or no revision received:** say so and act only as a technical
+  execution. Never present the session as the Pal.
+
+The identification is a display and a receipt, not an authorization.
+
+### Own work across threads and hosts
+
+An execution treats the same Pal's other threads, assignments and open
+commitments as its own work.
+
+- At start it reads a compact snapshot from the authority: thread name, status,
+  host, writer and latest outcome, a few items, newest first.
+- It may reference and build on that work. It writes only within its own thread
+  or assignment's write scope and coordinates other items through the thread
+  that owns them. Each work item keeps one writer; nothing is duplicated or replayed.
+- Before acting on another thread's item it re-checks that item's current state.
+- Other Pals' work stays theirs; shared work goes through an explicit assignment.
+
+### Reference environment: Herdr
+
+[Herdr](https://herdr.dev) is a persistent terminal workspace for agent sessions
+across several machines. It is a useful reference because it already separates
+presentation from execution:
+
+| Herdr element | PAL meaning |
+|---|---|
+| Workspace or named group | Presentation of one Pal: a label, not its identity |
+| Tab | Presentation of one thread; renaming, pinning or closing it does not change `thread_id` |
+| Pane running an agent | Host of one native execution, bound through a namespaced reference (installation, workspace, tab, pane) |
+| Saved machine | Host label of the execution |
+
+Two delivery patterns fit:
+
+1. **Launcher.** A small wrapper resolves the binding and the current definition
+   revision, starts the agent CLI with its supported option for appending
+   instructions from a file, exports the Pal identity, revision and hash to the
+   session environment, and records the receipt. Resume goes through the same wrapper.
+2. **App client.** A tab acts as a conversation client of an application backend
+   that already delivers the definition per operation; the native execution stays
+   in its own pane.
+
+See the [Herdr example](examples/herdr/README.md) and the
+[execution-binding example](examples/pal-execution-binding-v0.1.json). Herdr is a
+reference, not a requirement; any environment with namespaced sessions and a
+supported way to add instructions can follow the same pattern.
+
 ## Compatibility and implementation boundary
 
 | Earlier field | PAL representation | Treatment |
