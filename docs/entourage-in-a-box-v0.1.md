@@ -29,6 +29,11 @@ only what is specific to a person.
 In PAL's packaging names, Entourage in a Box is Staff in a Box combined with
 PIOS.
 
+Relation to PIOS: the [PIOS master](../index.html#unified-communication-history)
+describes its owner-facing History in these terms. History is the communication
+events in the event log, in order; updates and outcomes are work records that
+messages link to.
+
 ## From one assistant to an entourage
 
 One general assistant can do many tasks. A person may still want several
@@ -170,8 +175,3 @@ apply.
 Technology of any kind, how often perspectives are refreshed, the concrete
 form of mandates, and any particular roster of Pals. A technical reference
 case will be published separately.
-
-PIOS today describes an owner-facing History built from selected events and
-updates. In this model the history accumulates from communication, and updates
-and outcomes are work records that messages link to. How the PIOS documents
-are brought in line is a pending change to PIOS, not decided here.

@@ -12,7 +12,7 @@ This reference preserves cross-cutting context for personal conversation continu
 
 ## Conversation continuity boundary
 
-- Personal conversation history preserves continuity across sessions, views and eligible sources; it is not the same as the broader event log or curated owner-facing History.
+- Personal conversation history preserves continuity across sessions, views and eligible sources; it is the owner-facing History, a selection of the communication events in the broader event log and not the whole log.
 - A collaboration message is one attributable communication. Personal conversation history governs membership, order, provenance, correction/hiding state and continuity across many such interactions.
 - Channels and threads may organize or filter the history. PIOS does not require a dedicated `chat_history` table or mandate that every collaboration context share one physical stream.
 - Imported conversations reuse source retention, import-session, source-promotion, context-allocation, retrieval, consolidation, pattern and proposal capabilities. Their source identity cannot be flattened away.
