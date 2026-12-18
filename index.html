@@ -626,7 +626,7 @@ Outer Circle
           </div>
           <div class="principle">
             <b>Principle 13</b>
-            <div><strong>The event log is complete; owner-facing History is curated.</strong> Communications, captures, system activity, processing steps, corrections, and completed work can all enter the canonical event log. The readable History surface is derived from selected events, structured updates, manifests, summaries, and retained artifacts.</div>
+            <div><strong>The event log is complete; owner-facing History is the communication in it.</strong> Communications, captures, system activity, processing steps, corrections, and completed work can all enter the canonical event log. The readable History surface is the owner's one chronological history of human-facing communication: the communication events in the event log, in order, with what is derived from them, such as views and time-level summaries. Updates, manifests, and retained artifacts are work records that messages in the History link to; they are not its source.</div>
           </div>
           <div class="principle">
             <b>Principle 14</b>
@@ -1421,7 +1421,7 @@ events, conversations, documents, and later corrections.</code></pre>
               </tr>
               <tr>
                 <td>History-included</td>
-                <td>Selected records are promoted into owner-facing History, summaries, or completed-work narratives.</td>
+                <td>Selected imported communication is admitted into owner-facing History. Other selected records remain source or work records; they appear in History only through a message that tells the owner about them and links to them, and they may inform completed-work narratives or the separately marked work-done part of a daily page.</td>
                 <td>Always staged and explicit. Never bulk-promote a whole source into owner-facing History merely because it was imported.</td>
               </tr>
             </tbody>
@@ -1541,9 +1541,9 @@ resolution:
           <p>Events are the canonical spine of PIOS. The complete append-oriented store of those events is the <strong>event log</strong>. An event describes something that happened, was captured, was inferred, was corrected, or was produced by the system.</p>
 
           <div class="callout">
-            <p><strong>Terminology rule:</strong> use <code>event_log</code> for canonical machine-readable event truth. Use <strong>History</strong> for the owner-facing readable journal or timeline surface derived from selected event-log records, structured updates, manifests, summaries, and retained artifacts.</p>
+            <p><strong>Terminology rule:</strong> use <code>event_log</code> for canonical machine-readable event truth. Use <strong>History</strong> for the owner-facing readable journal or timeline surface: the communication events selected from the event log, in order, with the views and summaries derived from them. It is not a separate record. Structured updates, manifests, and retained artifacts are work records that its messages link to.</p>
           </div>
-          <p>The owner lives on one continuous timeline. Separation by device, app, AI service, source, runtime, or agent is a technical artifact, not how the owner experiences work and life. The event log preserves this full cross-source activity record with provenance; History is the readable owner-facing expression of that same underlying timeline.</p>
+          <p>The owner lives on one continuous timeline. Separation by device, app, AI service, source, runtime, or agent is a technical artifact, not how the owner experiences work and life. The event log preserves this full cross-source activity record with provenance; History is the human-facing communication on that same timeline, selected from the event log; the timeline as a whole also holds activity that was never communicated.</p>
 
           <h3>8.1 Minimal Stable Envelope</h3>
           <p>The event schema should begin with a small stable envelope and allow metadata to evolve. The minimal required envelope should carry enough identity, version, time, actor, event type, idempotency, and logical reference information to interpret the event later. Source references, purpose, context, axes, and metadata enrich the event when known, but they should not block capture when unavailable.</p>
@@ -1660,7 +1660,7 @@ resolution:
 
           <p>Use snake_case for internal Core event types. Dotted names may be used at the owner-facing edge for notifications, updates, or external integration conventions, such as the current <code>work.completed</code> update path. Those edge names should map to internal snake_case events such as <code>work_completed</code> at the Core boundary.</p>
 
-          <p>Ordinary communication, raw captures, and low-level operational traces can still be preserved in the event log. They should not automatically become owner-facing completed-work History entries. Promotion into owner-facing History requires a meaningful <code>doing</code> / <code>done</code> threshold, explicit owner relevance, or later aggregation into daily and higher-level summaries.</p>
+          <p>Raw captures that are not communication and low-level operational traces can still be preserved in the event log; they do not enter owner-facing History, and exchanges between agents stay out by default. Communication visible to humans enters History as it happens; imported communication enters through the staged source-promotion lifecycle. Work reaches History when its result is communicated to the owner. The meaningful <code>doing</code> / <code>done</code> threshold governs completed-work updates, which are work records, not what enters History.</p>
 
           <h3>8.4 Event-Type Families and Registry Governance</h3>
           <p>Before broad migration, Core should maintain an owner-scoped event-type registry. The registry should group event types into families, define naming conventions, document required fields by family, and record which implementation components are allowed to emit each type. For stateful areas, the registry should also define lifecycle schemas: allowed states, valid transitions, who or what may trigger the transition, required evidence, and which derived projections must update.</p>
@@ -1675,7 +1675,7 @@ resolution:
             <tbody>
               <tr>
                 <td><code>history</code></td>
-                <td>Owner-facing History, update-first manifests, summaries, and temporal indexes.</td>
+                <td>Summaries, temporal indexes, and update-first manifests that serve owner-facing History. The messages of History are communication events and are not events of this family.</td>
                 <td><code>history_manifest_created</code>, <code>history_summary_created</code>, <code>update_detail_published</code></td>
               </tr>
               <tr>
@@ -1925,7 +1925,7 @@ partner, workshop, or implementation engagement.</code></pre>
               </tr>
               <tr>
                 <td>History</td>
-                <td>Readable owner-facing journal, timeline, and retrospective memory surface.</td>
+                <td>Readable owner-facing journal, timeline, and retrospective memory surface. See <a href="#unified-communication-history">unified communication history</a>.</td>
                 <td>The complete event log.</td>
               </tr>
               <tr>
@@ -1940,8 +1940,8 @@ partner, workshop, or implementation engagement.</code></pre>
               </tr>
               <tr>
                 <td><code>raw_trace</code></td>
-                <td>Low-level evidence such as CLI output, chat transcript, cron log, session trace, or debugging record.</td>
-                <td>Owner-facing update or curated History entry.</td>
+                <td>Low-level evidence such as CLI output, tool activity, cron log, session trace, or debugging record.</td>
+                <td>Owner-facing update or message in History.</td>
               </tr>
               <tr>
                 <td><code>event</code></td>
@@ -2747,7 +2747,7 @@ summary:
 
         <section id="functional-flow">
           <h2>13. Functional Flow and Dynamic Scheduling</h2>
-          <p class="lead">Cotton also covers the functional flow of personal operation: how goals become plans, plans become projects, projects become tasks and actions, and completed work becomes resolved knowledge, updates, and owner-facing History.</p>
+          <p class="lead">Cotton also covers the functional flow of personal operation: how goals become plans, plans become projects, projects become tasks and actions, and completed work becomes resolved knowledge and updates whose communicated summaries enter owner-facing History.</p>
 
           <h3>13.1 Operational Flow</h3>
           <p>The operational layer should preserve a clear chain from direction to completion:</p>
@@ -2777,8 +2777,9 @@ Updates, dashboards, patterns, summaries, learning loops, and updated Cotton gui
           <p>This flow is not only a task-management model. It is an information model. A goal, target, project, Work Starter, task, routine, update, dashboard, completion record, reflection, and resolved outcome should all be represented as information objects with provenance, context, status, ownership, and links to events.</p>
           <p><strong>Personal and business vocabulary describe the same planning records.</strong> Prefer goals, targets, success measures and reviews in general personal-use language. In business contexts, an objective corresponds to a goal, key results to its selected targets or success criteria, and KPIs to selected ongoing progress, quality or service measures. OKRs express goals together with their key results; they are not a separate PIOS planning system. Keep the same underlying identities, evidence and review history when changing vocabulary. An ongoing measure is not automatically a target, and a meaningful personal goal need not be reduced to a numerical score.</p>
 
-          <h3>13.2 Update-First Owner History</h3>
-          <p>When meaningful work reaches <code>done</code>, Core should create a structured completed-work update before relying on raw traces to reconstruct what happened later. This is the <strong>update-first owner History</strong> pattern.</p>
+          <h3>13.2 Owner History and Update-First Work Records</h3>
+          <p id="unified-communication-history"><strong>Unified communication history.</strong> The owner has one chronological history of human-facing communication. Everything else is a view of it or is linked to it. Channels and threads are tags on messages, not containers. Humans and Pals are participants identified outside any application or session. Only communication visible to humans enters; exchanges between agents stay out by default, though the owner may choose, as a setting, to include those shown to humans in a conversation; drafts, tool activity, and session logs remain working records that messages reference. Time-level summaries are derived from the messages and trace back to them. The owner's perspective is always maintained, each active Pal's through its role, and others only where deliberately chosen or on demand. Work records (updates, outcomes, and manifests, published for a purpose) are distinct from working records (traces, drafts, and session logs); they keep their own homes and link to the messages that communicated them. This master is aligned to the draft companion documents <a href="docs/unified-communication-history-v0.1.md">Unified Communication History v0.1</a>, <a href="docs/pal-v0.1.md">PAL v0.1</a>, and <a href="docs/entourage-in-a-box-v0.1.md">Entourage in a Box v0.1</a>, which are open for review; where they change, the master follows. They add no mandatory Core API or compatibility level.</p>
+          <p>When meaningful work reaches <code>done</code>, Core should create a structured completed-work update before relying on raw traces to reconstruct what happened later, and deliver its summary to the owner. This is the <strong>update-first</strong> pattern, and it remains the rule for work records. The update is a work record; its summary, as delivered to the owner, is a message in History that links to the update. Delivering the summary is the message: where a completion notice has already been shown to the owner on a collaboration surface, that notice is the message, it links to the update, and no second message is created.</p>
 
           <div class="diagram">Meaningful work reaches done
   |
@@ -2791,13 +2792,17 @@ work_completed event
   +-- retained source summary or artifact
   |
   v
-daily History
+summary delivered to the owner
+  = one message in History, linking to the records above
+  |
+  v
+daily History, derived from the day's messages
   |
   v
 weekly / monthly / quarterly / yearly summaries</div>
 
-          <p><strong>Doing</strong> means planning, building, fixing, reviewing, validating, publishing, completing an assessment, or producing another bounded work outcome. Ordinary communication, raw chat, CLI output, cron logs, and session traces can be preserved in the event log, but they are fallback or provenance material until they produce an owner-relevant update, explicit decision, or later summary.</p>
-          <p>Owner-facing History should be owner-communication-first. Conversations, instructions, decisions, and work sessions where the owner was present, addressed, or directly involved carry more narrative weight than silent background activity. Background jobs, cron traces, connector syncs, and automated outputs still belong in the event log, but they normally enter readable History through completed updates, surfaced decisions, failures/recoveries, or later summaries.</p>
+          <p><strong>Doing</strong> means planning, building, fixing, reviewing, validating, publishing, completing an assessment, or producing another bounded work outcome. CLI output, cron logs, and session traces can be preserved in the event log, but they are working records: evidence that messages and updates reference, not part of History. Exchanges between agents are working records by default. Communication visible to humans needs no <code>done</code> threshold to enter History.</p>
+          <p>Owner-facing History accumulates from communication. What the owner and other human participants wrote to another participant, and what agents communicated to them, are its messages. Conversation history and History are the same thing. Curation applies to the maintained perspectives, the summaries at time levels derived from the messages, not to what is in History. In summaries, communication the owner took part in or was addressed by carries more weight than notices the owner only received. Background jobs, cron traces, connector syncs, and automated outputs still belong in the event log; they reach readable History only when something about them is communicated to the owner, such as a completed-work summary, a surfaced decision, or a failure or recovery notice.</p>
 
           <table>
             <thead>
@@ -2825,7 +2830,7 @@ weekly / monthly / quarterly / yearly summaries</div>
               </tr>
               <tr>
                 <td>History manifest</td>
-                <td>Machine-readable bridge from completed update to daily owner-facing History.</td>
+                <td>Machine-readable record of the completed update, referenced by the message that communicated it and read when daily History is summarized. The name is a legacy one: it is a work record that messages link to, not a source of History.</td>
                 <td>Derived or system manifests</td>
               </tr>
               <tr>
@@ -2838,9 +2843,9 @@ weekly / monthly / quarterly / yearly summaries</div>
 
           <p>Markdown with YAML front matter can remain the retained semantic source of truth. HTML is the preferred presentation format for owner-facing update details, previews, and History surfaces, so the owner can read the result directly without opening raw files.</p>
 
-          <p>Daily History should read structured update manifests and related detail artifacts first. When a closed day already has structured update manifests, those update records are the owner-visible contract for completed work. Raw chat, CLI, Circle, connector, cron, and session traces remain available for recovery and gap filling, but they should not compete as equal narrative inputs unless a gap is detected.</p>
+          <p>Daily History is the day-level summary derived from that day's messages. Where a message links to a structured update manifest or detail artifact, that update record is the owner-visible contract for the completed work. Background activity that was never communicated belongs in a clearly separate work-done part, marked as such and not presented as History. For that part, work records are read first. Where neither a message nor a work record exists for work that happened, it may be reconstructed from CLI, connector, cron, and session traces; it then lands in the work-done part, marked as reconstructed from traces, and never becomes a History message. Traces also remain available for recovery. Work records and traces that no message links to are not narrative input for the History summary.</p>
 
-          <p>History day assignment should be explicit. Daily History groups updates by <code>history_day</code>, not merely by the wall-clock time an update was published. A deployment may define a local <code>history_day_cutoff</code>, such as early morning, so late-night work belongs to the owner's lived previous day. A <code>history_day_override</code> may be used when an update is intentionally assigned to a different day.</p>
+          <p>History day assignment should be explicit. Daily History groups each message under the <code>history_day</code> on which it occurred, not merely by the wall-clock time it was recorded. A deployment may define a local <code>history_day_cutoff</code>, such as early morning, so late-night work belongs to the owner's lived previous day. A <code>history_day_override</code> may be used when a message is intentionally grouped under a different day. It moves only the grouping: the message keeps its place in the order. A work record keeps its own day for the work-done part.</p>
 
           <table>
             <thead>
@@ -2853,8 +2858,8 @@ weekly / monthly / quarterly / yearly summaries</div>
             <tbody>
               <tr>
                 <td>Daily</td>
-                <td>Structured update manifests, selected event records, and fallback traces where needed.</td>
-                <td>This is the normal level that reads source events and raw traces directly.</td>
+                <td>The day's messages, with the update manifests and other work records they link to; for the separate work-done part, work records first and traces as the marked fallback.</td>
+                <td>This is the normal level that reads the original messages directly.</td>
               </tr>
               <tr>
                 <td>Weekly</td>
@@ -2885,13 +2890,13 @@ weekly / monthly / quarterly / yearly summaries</div>
           <ul>
             <li><strong>Summary:</strong> one short abstract of the day or History Brief.</li>
             <li><strong>Bottom line:</strong> concise owner-readable conclusion for the day.</li>
-            <li><strong>Activity breakdown:</strong> topic or work distribution when enough structured updates exist.</li>
+            <li><strong>Activity breakdown:</strong> topic or work distribution when enough tagged messages or linked updates exist.</li>
             <li><strong>Work by Topic:</strong> narrative grouping of the day's meaningful work.</li>
-            <li><strong>Morning, Afternoon, Evening, Night:</strong> optional time-slot sections when the day is reconstructed from mixed source traces; night can cross the calendar boundary according to the deployment's day cutoff.</li>
+            <li><strong>Morning, Afternoon, Evening, Night:</strong> optional time-slot sections when the day's communication reads better by time of day; night can cross the calendar boundary according to the deployment's day cutoff.</li>
             <li><strong>Decisions and directions:</strong> explicit owner decisions, policy changes, instructions, or direction changes.</li>
-            <li><strong>Agent activity:</strong> background or system activity that matters but should not dominate the owner-facing narrative.</li>
+            <li><strong>Work done:</strong> background or system activity that matters but was never communicated to the owner. It is drawn from work records, or reconstructed from traces and marked as such where no work record exists, kept clearly separate, and not presented as History.</li>
             <li><strong>Open Threads / Next:</strong> unresolved items, carry-forward work, waiting decisions, or next actions.</li>
-            <li><strong>Sources:</strong> provenance statement showing which updates, manifests, sessions, messages, or imported sources contributed.</li>
+            <li><strong>Sources:</strong> provenance statement showing which messages contributed and which updates, manifests, sessions, or imported sources they reference.</li>
           </ul>
           <p>Empty sections should be omitted rather than filled with placeholders. Older or imported daily records may use simpler sections such as Highlights or Notes, but new generated daily History should prefer the richer structure above when source signal supports it.</p>
 
@@ -2929,27 +2934,27 @@ weekly / monthly / quarterly / yearly summaries</div>
               <tr>
                 <td>Daily</td>
                 <td>Static header and always-visible daily body.</td>
-                <td>Nothing hidden; the daily journal is already the leaf detail.</td>
+                <td>Nothing hidden; the daily journal is the leaf summary level, with the messages beneath it.</td>
               </tr>
             </tbody>
           </table>
           <p>The UI should preserve this distinction in markup and behavior. Non-daily cards may use an interactive surface with <code>aria-expanded</code>, <code>aria-controls</code>, keyboard toggling, and a visible chevron. Daily cards should render as expanded static nodes. On touch devices, the accordion should avoid accidental expansion during scrolling by treating pointer movement beyond a small tolerance as scroll rather than tap.</p>
 
           <h4>Time-Zoomable History as Retrieval</h4>
-          <p>Time-zoomable aggregated History is a first-class retrieval surface in PIOS. It lets agents and owner-facing interfaces navigate personal information by time, from broad periods down to specific days, updates, events, and originals.</p>
+          <p>Time-zoomable aggregated History is a first-class retrieval surface in PIOS. It lets agents and owner-facing interfaces navigate personal information by time, from broad periods down to specific days, messages, linked updates, events, and originals.</p>
 
           <div class="diagram">Year
   -&gt; Quarter
     -&gt; Month
       -&gt; Week
         -&gt; Day
-          -&gt; Update card or History item
-            -&gt; Event
+          -&gt; Message
+            -&gt; Linked update, event, or session evidence
               -&gt; Original</div>
 
           <p>This path supports context reconstruction and evolution tracking. It is especially useful for questions such as when something began, what changed since a prior period, what decision followed a meeting, what happened around a project shift, what was completed last week, how an idea evolved, or what context preceded a decision.</p>
 
-          <p>Each History aggregation level should also act as a temporal index. A yearly summary indexes quarters, a quarterly summary indexes months, a monthly summary indexes weeks or days, a weekly summary indexes days, and a daily History entry indexes update cards, events, source traces, and originals.</p>
+          <p>Each History aggregation level should also act as a temporal index. A yearly summary indexes quarters, a quarterly summary indexes months, a monthly summary indexes weeks or days, a weekly summary indexes days, and a daily History entry indexes messages and, through their references, update cards, events, source traces, and originals.</p>
 
           <pre><code>type: history_summary
 period_type: week
@@ -2985,7 +2990,7 @@ needs_review: false</code></pre>
 
           <p>History summaries should feed Knowledge when they reveal durable meaning: concepts, patterns, decisions, role changes, project shifts, unresolved threads, glossary terms, Work Starters, review questions, or changes in operating context. For example, if daily History detects repeated mention of <q>summary-first navigation</q> and weekly History confirms it became an architectural principle, an agent may propose promoting it to a concept page linked to Retrieval, Cotton, and the Knowledge Compilation Layer.</p>
 
-          <p>When one working session produces several owner-visible updates, those updates should share a session group identifier and explicit ordering so dashboards and History can display them as one related block instead of unrelated fragments.</p>
+          <p>When one working session produces several owner-visible updates, those updates should share a session group identifier and explicit ordering so dashboards can display them, and History can show the messages that communicated them, as one related block instead of unrelated fragments.</p>
 
           <h3>13.3 Work Starters</h3>
           <p>A Work Starter is a ready-to-start entry point. It is more useful than a bare task because it contains enough context for a person or agent to begin without rebuilding the situation from memory.</p>
@@ -3200,12 +3205,12 @@ Adjust</div>
               </tr>
               <tr>
                 <td>History entry</td>
-                <td>The owner-facing retained narrative after meaningful work reaches done or becomes historically relevant.</td>
-                <td>Derived from events, update manifests, detail pages, and summaries.</td>
+                <td>The owner-facing record of what was communicated, and the summaries derived from it.</td>
+                <td>Messages are the communication events in the event log. Summaries are derived from messages; update manifests and detail pages are linked work records.</td>
               </tr>
             </tbody>
           </table>
-          <p>Background states such as queued, running, waiting for input, blocked, retrying, partially completed, completed, failed, cancelled, and archived belong to the canonical work object or processing manifest. Chat can show compact progress. Updates carry durable attention. History preserves the completed or meaningful record.</p>
+          <p>Background states such as queued, running, waiting for input, blocked, retrying, partially completed, completed, failed, cancelled, and archived belong to the canonical work object or processing manifest. Chat can show compact progress. Updates carry durable attention. History preserves what was communicated, including the delivered summary of completed work.</p>
 
           <h3>13.9 Execution Anti-Drift Rules</h3>
           <p>Execution concepts should stay tied to mental modes rather than implementation modules. Do not introduce a new top-level execution concept unless it represents a genuinely distinct owner mode that cannot be expressed through direction, planning, projects, routines, tasks, Work Starters, or results.</p>
@@ -3350,7 +3355,7 @@ Adjust</div>
               </tr>
               <tr>
                 <td>Updates and History artifacts</td>
-                <td>Completed-work updates, detail pages, History manifests, daily History entries, retained summaries, grouped session records, and higher-level summary objects.</td>
+                <td>Messages, completed-work updates, detail pages, History manifests as linked work records, daily History entries, retained summaries, grouped session records, and higher-level summary objects.</td>
               </tr>
             </tbody>
           </table>
@@ -3757,7 +3762,7 @@ decay_policy: reduce_confidence_without_recent_evidence</code></pre>
             </tbody>
           </table>
 
-          <p>Time-first retrieval should be used when a question asks about sequence, change over time, progress, History, decisions, completion, context around a date or event, recent activity, idea development, before/after comparison, or weekly/monthly/quarterly/yearly review. The normal route is: identify likely time range, open the highest-level relevant History summary, narrow downward only as needed, follow links to daily entries, update cards, events, knowledge objects, people, projects, and originals, then answer with provenance and confidence.</p>
+          <p>Time-first retrieval should be used when a question asks about sequence, change over time, progress, History, decisions, completion, context around a date or event, recent activity, idea development, before/after comparison, or weekly/monthly/quarterly/yearly review. The normal route is: identify likely time range, open the highest-level relevant History summary, narrow downward only as needed, follow links to daily entries, messages, update cards, events, knowledge objects, people, projects, and originals, then answer with provenance and confidence.</p>
 
           <h3>16.2 Retrieval Result Requirements</h3>
           <p>Useful retrieval should return:</p>
@@ -3866,7 +3871,7 @@ decay_policy: reduce_confidence_without_recent_evidence</code></pre>
           <p>Ownership, stewardship, technical operation, organizational affiliations and mandates are governed relationships. One Pal may work independently, engage with several organizations, or move across affiliations while keeping its identity and permitted experience. Each source owner retains control of confidential information; portability does not transfer grants, credentials, institutional knowledge or private conversations automatically. The portable definition references existing operational and historical records instead of becoming another knowledge or memory master.</p>
           <p>A Pal has a stable identity independent of its current name, project, model, harness, session or machine. Earlier <strong>persistent agent</strong> and <strong>Named Agent</strong> terminology remains in compatibility documents. Persona means optional personality and presentation. Human or pet-style names are presentation choices; background services and temporary workers need not be Pals. A professional role is reusable: several Pals may share a profession, and one Pal may cover several roles. A project or session label does not by itself establish a persistent identity.</p>
           <p>Keep identity and profile, reusable role, scoped assignment, execution instance, work, outcome and outward representation distinct. A recognized definition may exist before adoption; adoption, configured operation and observed runtime state remain separate. The <a href="docs/pal-v0.1.md">PAL reference model</a> and optional schemas preserve those distinctions with progressive definition. The earlier <a href="docs/persistent-agent-profile-v0.1.md">Persistent Agent Profile v0.1</a> remains a compatibility format. The <a href="docs/pal-legacy-identity-compatibility-v0.1.md">versioned legacy identity view</a> preserves adopted unqualified IDs, complete original records, assignment IDs and native bindings without reissuing identity or weakening ordinary qualified PAL IDs. Neither adds a mandatory Core API, export format or compatibility requirement, nor establishes a live binding or successful execution.</p>
-          <p>The <a href="docs/agent-thread-v0.1.md">Agent Thread v0.1</a> compatibility companion and PAL thread format separate a continuing conversation from application tabs and runtime sessions. Stable <code>thread_id</code> links to <code>pal_ref</code>, work, results and execution. Once conversations are configured, <code>pal_default_thread_id</code> points to <strong>General</strong>; its display <code>thread_name</code> is changeable. Different Pals can share that title while retaining distinct identities. General is not a mandatory execution gateway. Closing, unpinning, renaming or changing execution does not replace identity or complete work. Thread and session lists are derived views, not separately maintained profile copies.</p>
+          <p>The <a href="docs/agent-thread-v0.1.md">Agent Thread v0.1</a> compatibility companion and PAL thread format separate a continuing conversation from application tabs and runtime sessions. Stable <code>thread_id</code> links to <code>pal_ref</code>, work, results and execution. Once conversations are configured, <code>pal_default_thread_id</code> points to <strong>General</strong>; its display <code>thread_name</code> is changeable. Different Pals can share that title while retaining distinct identities. General is not a mandatory execution gateway. In the <a href="#unified-communication-history">unified communication history</a> a thread is a continuing line through that history rather than a store of its own, a Pal's General is that Pal's participant view, and the owner's main view, usually also named General, is the whole History the viewer may see. Closing, unpinning, renaming or changing execution does not replace identity or complete work. Thread and session lists are derived views, not separately maintained profile copies.</p>
           <p>Agent profiles may be represented through standard Markdown-style files such as <code>AGENTS.md</code>, <code>agent.md</code>, <code>memory.md</code>, <code>skills.md</code>, and implementation-specific runtime documents. Core should preserve an adopted canonical profile and support authorized synchronization of deployment-specific copies. Until adoption, retain each document's declared source authority; a runtime copy or profile reference does not silently supersede a Git-owned or official source.</p>
           <p>Runtime instruction files are governed system artifacts, not hidden local preferences. Files such as <code>AGENTS.md</code>, tool-specific instruction files, skills, memory files, MCP configuration, bridge configuration, and agent runtime policy should have canonical source copies, deployment targets, sync status, owner-readable explanation, version history, and rollback path.</p>
 
@@ -3958,7 +3963,7 @@ Responsibility labels do not create peer authority or access grants.</div>
           <p><strong>Be descriptive wherever possible and deterministic wherever necessary.</strong> Roles, expertise, skills, personality, life domains, model preferences and interaction defaults express primary or typical characteristics. Exact constraints belong to identifiers, applicable authority, permissions, spending and disclosure limits, source ownership, commitments, operation state and interoperability contracts. Editing profile guidance cannot change those constraints. <strong>Pals scale relationships. Agents scale execution.</strong> New Pals serve distinct relationships, perspectives, responsibilities or independent judgment; capacity alone normally calls for more execution instances.</p>
           <p>PAL is independent of PIOS and EIOS. <strong>Staff in a Box</strong> combines Pals, skills, collaboration and execution capabilities; a staff blueprint can describe their arrangement. <strong>Entourage in a Box</strong> adds PIOS as a personal intelligence foundation; <strong>Business in a Box</strong> adds EIOS as an institutional intelligence foundation. Members may be independently operated Pals engaged through authorized relationships rather than owned or hosted by the staff. Liquid Software enables all three. PAL connects the earlier Independent Agents and Free Agents direction to portable identity and definition; PAIX can supply independent communication alongside other channels without becoming a PAL requirement. These concepts do not establish shipped integrations, access or deployment authority.</p>
           <p>Interaction contracts may support advising and thinking, direct execution, or coordinated execution through delegates. An advisory mode can research and produce artifacts within its scope without thereby authorizing delegated execution or external action. A coordinating mode may keep the owner conversation available while other runtimes work, but requires verified implementation support. Product-specific labels and voice settings map to these contracts; they do not define a required application or authority model.</p>
-          <p>Continuity should reuse existing governed Updates and History, their source references and coverage positions, then inspect newer work since that coverage. Reported work and owner acknowledgement remain distinct. Avoid a second accumulating per-agent narrative. Historical work may be associated with a newly defined identity for context, portfolio relevance or stewardship through source-linked, reversible associations. Preserve the original actors, sessions, providers, timestamps and operation identities; later association is not evidence that the new identity performed the work.</p>
+          <p>Continuity should start from existing governed History, meaning the communication history and its summaries, and from existing governed Updates, with their source references and coverage positions, then inspect newer work since that coverage. Reported work and owner acknowledgement remain distinct. Avoid a second accumulating per-agent narrative; a Pal's maintained perspective is a derived reading of the one History through its role. Historical work may be associated with a newly defined identity for context, portfolio relevance or stewardship through source-linked, reversible associations. Preserve the original actors, sessions, providers, timestamps and operation identities; later association is not evidence that the new identity performed the work.</p>
           <p>In a personal ecosystem, relevant shared context can support several trusted agents without imposing corporate departmental silos. Expertise and relevance boundaries are soft lenses; grants, credentials, provider disclosure, audience visibility, organizational duties and scoped writer ownership remain real boundaries. The <a href="#circle-context-and-disclosure">Circle disclosure rules</a> and <a href="docs/integration-interoperability-and-governance-v0.1.md#controlled-disclosure-profile">controlled-disclosure profile</a> continue to govern private, privately shared and public information. Profile membership does not authorize every runtime or provider to receive every source.</p>
 
           <h3 id="agent-responsibility-patterns">17.5 Reusable Agent Responsibility Patterns</h3>
@@ -4044,9 +4049,9 @@ Responsibility labels do not create peer authority or access grants.</div>
             <li><strong>Work Starter Creation Skill:</strong> convert tasks, voice notes, project residue, and open loops into ready-to-start entries with context, next step, suggested working mode/window, AI role, human decision needed, and definition of done.</li>
             <li><strong>Operating Context Maintenance Skill:</strong> maintain the person's operating profile, Base Week, working modes, time windows, attention signals, pinned items, ordering logic, review rhythm, and AI support preferences.</li>
             <li><strong>Continuous Adjustment Skill:</strong> keep the capture, clarify, classify, prepare, start, execute, reflect, and adjust loop current without requiring heavy catch-up reviews.</li>
-            <li><strong>Update Publishing and History Skill:</strong> decide when work reached <code>doing</code> and <code>done</code>, publish <code>work.completed</code> updates, create owner-readable detail pages, write History manifests, group related updates, and keep raw traces as fallback evidence.</li>
+            <li><strong>Update Publishing and History Skill:</strong> decide when work reached <code>doing</code> and <code>done</code>, publish <code>work.completed</code> updates, create owner-readable detail pages, write History manifests, deliver the summary to the owner as a message that links to them, group related updates, and keep raw traces as referenced evidence.</li>
             <li><strong>Agent Work Planning and Validation Skill:</strong> create implementation plans for complex work, enumerate scenarios, define validation criteria, assess risk, document deviations, and verify outcomes before marking work done.</li>
-            <li><strong>Source Promotion Governance Skill:</strong> move source material through parked, analyzed, mapped, enriched, and History-included stages without bulk-promoting raw imports into owner-facing truth.</li>
+            <li><strong>Source Promotion Governance Skill:</strong> move source material through parked, analyzed, mapped, enriched, and History-included stages, the last applying to communication while other material ends as source or work records, without bulk-promoting raw imports into owner-facing truth.</li>
             <li><strong>Owner Visibility Governance Skill:</strong> decide when a change remains internal, becomes a curated owner-facing view, becomes notable, needs proactive attention, or requires explicit approval.</li>
           </ol>
           <p>Skill availability is not evidence of use or competence. When measuring skill use, distinguish discovery, installation, availability, loading, application and accepted outcomes. Record evidence sources, observation period, coverage gaps and deduplication method; a mention or load is not a completed use. Typical skills and tools are routing hints, not exclusive access lists. Optional objectives, key results and quality or service measures should trace to owner outcomes rather than reward raw activity counts.</p>
@@ -4124,12 +4129,12 @@ Responsibility labels do not create peer authority or access grants.</div>
               <tr>
                 <td>Owner attention path</td>
                 <td>Important updates deep-link to the exact item. Approval-level actions use an explicit approval path rather than ordinary notification.</td>
-                <td>Apply notification preferences, visibility rules, approval gates, and History inclusion rules.</td>
+                <td>Apply notification preferences, visibility rules, approval gates, and source-promotion rules.</td>
               </tr>
               <tr>
                 <td>History and retrieval path</td>
-                <td>Completed meaningful work produces a structured update, browser-readable detail page, and History/event manifest rather than relying only on raw chat or runtime traces.</td>
-                <td>Use the update-first History model, build summaries, preserve raw traces as fallback evidence, and optimize future retrieval through metadata, context tags, glossary links, and derived summaries.</td>
+                <td>Completed meaningful work produces a structured update, browser-readable detail page, and History/event manifest, and its summary is delivered to the owner as a message in History, rather than relying only on runtime traces.</td>
+                <td>Use the update-first pattern, build History summaries from messages, preserve raw traces as referenced evidence, and optimize future retrieval through metadata, context tags, glossary links, and derived summaries.</td>
               </tr>
             </tbody>
           </table>
@@ -4147,7 +4152,7 @@ Responsibility labels do not create peer authority or access grants.</div>
               <tr>
                 <td>Conversation structure</td>
                 <td>Direct owner-agent PMs are the default. Private group chats are optional and participant-named rather than topic-taxonomy-named. Focused threads are owner-created except execution threads, which are system-created when implementation starts.</td>
-                <td>Keep topical organization in summaries, retained documents, metadata, and retrieval; do not make the chat room taxonomy carry the information architecture.</td>
+                <td>Keep topical organization in summaries, retained documents, metadata, and retrieval; do not make the chat room taxonomy carry the information architecture. In the <a href="#unified-communication-history">unified communication history</a>, channels and threads are tags on messages, not containers.</td>
               </tr>
               <tr>
                 <td>Intent boundary</td>
@@ -4177,7 +4182,7 @@ Responsibility labels do not create peer authority or access grants.</div>
               <tr>
                 <td>Completion publishing</td>
                 <td>Completion messages can remain in Circle, while owner-facing <code>work.completed</code> publishing is opt-in or handled by the executing agent's normal close-out path.</td>
-                <td>A harness should not create a competing Done feed. Completed meaningful work should enter Core through the update-first History model once.</td>
+                <td>A harness should not create a competing Done feed. Completed meaningful work should enter Core through the update-first pattern once and reach History as one message; a completion message already shown to the owner is that message.</td>
               </tr>
               <tr>
                 <td>Runtime visibility</td>
@@ -4556,7 +4561,7 @@ system/     (core-system zone)</code></pre>
             <li><strong>Organizer / Inbox Agent:</strong> minimal Lambda path triggered by inbox uploads, raw preservation, file type detection, minimal event creation, and simple metadata capture.</li>
             <li><strong>Athena and Enrichment:</strong> Glue Data Catalog for events, Athena tables over JSON/NDJSON, background enrichment, extracted text, and first knowledge notes.</li>
             <li><strong>Context, Glossary, Domains:</strong> implement roles, modes, location, <code>with_whom</code>, glossary lifecycle, and starter life-domain metadata.</li>
-            <li><strong>Update-First History:</strong> publish internal <code>work_completed</code> events, map them to owner-facing <code>work.completed</code> updates where needed, render browser-readable detail pages, write History manifests, and generate owner-facing daily History from structured updates before raw traces.</li>
+            <li><strong>Update-First Work Records and History:</strong> publish internal <code>work_completed</code> events, map them to owner-facing <code>work.completed</code> updates where needed, render browser-readable detail pages, write History manifests, deliver each summary to the owner as a message, and generate owner-facing daily History from the day's messages and the updates they link to.</li>
             <li><strong>Interface Layer:</strong> expose REST operations first, add CLI tooling for operator workflows, add GraphQL for richer product views if needed, and expose MCP tools only behind explicit permission, audit, and owner boundaries.</li>
             <li><strong>Enhanced Retrieval:</strong> keyword over metadata/extracted text, Athena SQL routing, query synthesis, Parquet projections, and cost measurement.</li>
             <li><strong>Optional Advanced Services:</strong> add S3 Vectors, Neptune, Bedrock agents, Step Functions, Batch, or Fargate only when actual usage justifies them.</li>
@@ -4661,7 +4666,7 @@ Worker extracts and enriches
 Derived outputs and knowledge updates written</div>
 
           <p>Use systemd services, systemd timers, and scheduled scripts first. Introduce queues or workflow engines only when actual volume, reliability, or concurrency needs require them.</p>
-          <p>For update-first owner History, the self-hosted profile should render local HTML detail pages, write machine-readable History manifests, and generate daily and higher-level summaries from those manifests before falling back to raw traces.</p>
+          <p>For update-first work records and owner History, the self-hosted profile should render local HTML detail pages, write machine-readable History manifests, record each delivered summary as a message, and generate daily and higher-level summaries from messages and the manifests they link to.</p>
           <p>For local relational control state, prefer files and manifests first. If concurrent local writes become awkward before a full database is justified, SQLite in WAL mode is a reasonable lightweight control-state projection. DuckDB should primarily be used for analytical reads over JSON/NDJSON/Parquet projections and offline reporting, not as the multi-process write coordinator for operational state.</p>
 
           <h3>20.6 Git Role</h3>
@@ -4851,7 +4856,7 @@ originals/documents/business-plan/version-003/business-plan.md</code></pre>
 
           <p>Sensitivity is a separate handling axis, not an access level. A guarded item may still be private inside Core Self, but it requires stricter review, stronger provenance, safer agent permissions, and more careful promotion before it appears in Circle, dashboards, exports, or owner-facing summaries.</p>
 
-          <p>Approval is separate from notification. If an item or action is guarded because it is sensitive, destructive, costly, publishing-related, externally visible, irreversible, prompt-injection-tainted, or otherwise high-risk, agents should use a request-scoped approval or verification path before acting or exposing it. A push notification, dashboard entry, Circle message, or ordinary History update is not sufficient permission.</p>
+          <p>Approval is separate from notification. If an item or action is guarded because it is sensitive, destructive, costly, publishing-related, externally visible, irreversible, prompt-injection-tainted, or otherwise high-risk, agents should use a request-scoped approval or verification path before acting or exposing it. A push notification, dashboard entry, Circle message, or ordinary update or History message is not sufficient permission.</p>
 
           <h3>21.5 Ingestion Gate Governance</h3>
           <p>Owner-data ingestion and existing-system transition should use a three-tier gate so technical review, checklist readiness, and owner authority do not collapse into one agent action.</p>
@@ -5167,9 +5172,9 @@ originals/documents/business-plan/version-003/business-plan.md</code></pre>
               </tr>
               <tr>
                 <td>Owner-facing History</td>
-                <td>Readable journal, timeline, and retrospective memory surface derived from selected events, updates, manifests, summaries, and retained artifacts.</td>
-                <td>Rendered History application backed by <code>derived/summaries</code>, <code>derived/history-manifests</code>, and event-log references.</td>
-                <td>Local or hosted HTML History renderer backed by summary folders, manifest files, and event-log references.</td>
+                <td>Readable journal, timeline, and retrospective memory surface formed by the communication events in the event log, in order, and the views and summaries derived from them; updates, manifests, and retained artifacts are linked work records.</td>
+                <td>Rendered History application backed by the event log's communication events and <code>derived/summaries</code>, with <code>derived/history-manifests</code> as linked work records.</td>
+                <td>Local or hosted HTML History renderer backed by the event log's communication events and summary folders, with manifest files as linked work records.</td>
               </tr>
               <tr>
                 <td>Update artifacts</td>
@@ -5371,7 +5376,7 @@ originals/documents/business-plan/version-003/business-plan.md</code></pre>
             <li>Implement Coordinator sync from Core to runtime AGENTS.md/skill files.</li>
             <li>Treat runtime instruction files, skills, memory files, and MCP/tool configuration as governed system artifacts with canonical source copies and deployment sync state.</li>
             <li>Give the Time Planner Agent access to the Dynamic Scheduling Model, Personal Operating Context, goals, targets, projects, Work Starters, tasks, calendar context, available windows, and completion history.</li>
-            <li>Give agents an update-first close-out rule for meaningful completed work so owner-facing History is generated from structured updates and manifests instead of reconstructed primarily from raw traces.</li>
+            <li>Give agents an update-first close-out rule for meaningful completed work: publish the structured update and manifest, then deliver its summary to the owner, so owner-facing History receives the message and is not reconstructed from raw traces.</li>
             <li>Give agents a plan-first validation rule for complex cross-system, source-ingestion, security, owner-facing, or data-integrity work.</li>
             <li>Implement owner visibility governance so changes are classified as internal, visible only, notable, important, or approval before notification or escalation.</li>
             <li>Expose agent PMs and group collaboration through Circle.</li>
