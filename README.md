@@ -97,6 +97,11 @@ current Core compatibility or deployment claims:
 - [PAL legacy identity compatibility v0.1](docs/pal-legacy-identity-compatibility-v0.1.md)
 - [Persistent Agent Profile v0.1 — earlier compatibility format](docs/persistent-agent-profile-v0.1.md)
 - [Agent Thread v0.1](docs/agent-thread-v0.1.md)
+- [Unified Communication History v0.1 — draft](docs/unified-communication-history-v0.1.md)
+- [Team Package v0.1 — draft](docs/team-package-v0.1.md)
+- [Passing on a Package v0.1 — draft](docs/passing-on-a-package-v0.1.md)
+- [Workflow Definition v0.1 — draft](docs/workflow-definition-v0.1.md)
+- [Entourage in a Box v0.1 — draft](docs/entourage-in-a-box-v0.1.md)
 - [Proposed Apple-Local and Mixed-Device Profile v0.1](docs/apple-local-and-mixed-device-profile-v0.1.md)
 - [Ecosystem Participation and Project Catalog v0.1](docs/ecosystem-participation-and-project-catalog-v0.1.md)
 
