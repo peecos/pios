@@ -104,6 +104,14 @@ a participant, are not messages. Exchanges between Pals stay out by default;
 a history owner may choose, as a setting, to include those that are shown to
 humans in a conversation.
 
+Two points from first use. A message is recorded with what is actually known
+about it: when the sender cannot be determined, the message says so, and the
+sender is never filled in from the most likely participant. And a Pal's message
+that was started by a schedule or another program, not in answer to something
+a person had just written, is a **notice**. It is in the history like a reply
+and is marked as a notice, so that a view can show or leave out notices without
+losing replies.
+
 One message may draw on several sessions, and one session may contribute to
 several messages. A reference does not promise that the evidence is kept
 forever; when it is gone, the reference says so truthfully. Working records are
