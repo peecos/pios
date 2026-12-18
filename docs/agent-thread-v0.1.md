@@ -11,6 +11,10 @@ definition. General is created when conversations are set up, not as a
 prerequisite for a Pal. Multiple concurrent assignments and executions may
 represent the same Pal without implying delegation or a single coordinator.
 
+**Draft amendment, 18 December 2026 (for owner review; not adopted):** see
+"In a unified communication history" below for how threads relate to one
+owner-level history, and what General covers there.
+
 Status: **draft, optional reference model**. This companion defines a durable
 conversation identity independently of applications, tabs, model providers,
 sessions and machines. It complements the [Persistent Agent Profile](persistent-agent-profile-v0.1.md)
@@ -158,6 +162,45 @@ Linking a thread or adding a participant does not grant data access. Personal
 private, privately shared and public presentations follow the same existing
 governance; organization scopes and external disclosure remain explicit.
 Persona, title and thread kind do not set intelligence or available skills.
+
+## In a unified communication history
+
+The [Unified Communication History](unified-communication-history-v0.1.md)
+places every human-facing conversation of one owner in a single chronological
+history. A thread as defined here is then a continuing line through that
+history rather than a store of its own.
+
+| Here | In the unified history |
+|---|---|
+| A thread of kind `general` | The agent's participant view without a topic: everything between the owner and that agent. |
+| A thread of kind `focused` | The agent's participation in one channel, or in one thread under a channel. |
+| A thread of kind `shared` | A channel or thread in which several participants take part. As before, it has one thread record, which names a continuity agent and records the other participants. The messages exist once. |
+| `origin_refs` | The message or request a thread started from. For a thread under a channel, this includes its anchor message. |
+| `branched_from` | Unchanged: a new thread with a source relationship to an earlier one. Threads under the same channel may share an anchor. |
+| `surface_bindings` | Unchanged. They are the bindings through which a surface connects to the history's connection points. |
+| `execution_refs` | Unchanged. Executions are referenced from messages and are not part of the history. |
+| `canonical_source_ref` | Unchanged: the authoritative home of the thread record. A thread that is part of a unified history also references that history and the channel or thread it corresponds to; until a field is defined, in `extensions`. |
+
+Consequences:
+
+- **General.** The owner-level General is the whole history that the viewer
+  may see. An agent's
+  default thread remains that agent's General and is one view of it. The rule
+  of exactly one current default per agent and owner is unchanged.
+- **Depth.** The history has channels and one level of threads under them.
+  Focused threads that were related only through `related_threads` can be
+  placed as channels, or as threads under a channel with an anchor, when an
+  owner adopts the unified history. Placement is an explicit decision; thread
+  identities do not change.
+- **Content.** Only human-facing communication belongs to the history. A
+  thread record may still reference work, outcomes and executions; these keep
+  their own homes.
+- **Several surfaces.** A message shown on several surfaces is one message.
+  A surface that keeps its own copy records the binding to it.
+- **Pinning and archiving** stay viewer and navigation state, as above.
+
+An implementation that does not use a unified history is unaffected by this
+section.
 
 ## Schema and implementation checks
 

@@ -6,6 +6,13 @@ PIOS can adopt it using existing governed records; it does not add a mandatory
 Core API, registry, memory service or compatibility level. Earlier persistent
 agent and Agent Thread formats remain readable compatibility formats.
 
+**Draft amendment, 18 December 2026 (for owner review; not adopted):** adds the
+relation to the [Unified Communication History](unified-communication-history-v0.1.md),
+separates a *team* from a *team package*, and links the
+[team package](team-package-v0.1.md), [workflow definition](workflow-definition-v0.1.md)
+and [Entourage in a Box](entourage-in-a-box-v0.1.md) documents. No identifier, field or
+existing rule is removed.
+
 **A Pal is a persistent, portable, human-facing AI identity that can be represented by
 one or more technical agents, across multiple threads, sessions, models,
 runtimes and machines. Humans interact with Pals. Pals operate through agents.**
@@ -98,6 +105,12 @@ governing sources where useful. Keep affiliations, actual grants, assignments,
 threads, sessions, runtime state, measurements and historical evidence in their
 own sources. A rich profile view can combine these references without making
 the definition an accumulating database.
+
+A definition may also say, in a few lines, **what this Pal follows over time**:
+the kinds of decisions, commitments or changes its role makes important. Where
+a [unified communication history](unified-communication-history-v0.1.md) is
+used, this is the lens through which the Pal's own maintained perspective is
+produced. It is descriptive guidance; it grants no access.
 
 Choose one authoritative definition source. If `PAL.md` is that source, a JSON
 profile or UI derived from it records its source and revision; edits return
@@ -305,6 +318,39 @@ thread identity and a source relationship. Rename, unpin, archive, execution
 replacement and migration do not themselves replace identity, finish work,
 cancel work, delete history, grant access or replay a previous request.
 
+### With a unified communication history
+
+An owner may keep one chronological history of all human-facing communication,
+as described in the [Unified Communication History](unified-communication-history-v0.1.md).
+The thread model above stays valid and reads as follows:
+
+| PAL element | In the unified history |
+|---|---|
+| Pal | A participant. All communication with that Pal, across every topic, is the Pal's participant view. |
+| A Pal's General thread | That whole participant view: everything exchanged with the Pal, whatever the topic. It is the default place to talk with the Pal. |
+| Another persistent thread | The Pal's participation in one channel or thread of the history. |
+| `thread_id`, bindings | Unchanged. The thread record references the channel or thread it corresponds to, and its anchor message where it sits under a channel; until a field is defined, in `extensions`. |
+| Execution, native session | Referenced from the messages it produced. Not part of the history. |
+
+Two points need care:
+
+- **"General" has two scopes.** In the unified history, General is the owner's
+  whole history across all participants, as far as the viewer may see it. A Pal's General is one view of it.
+  Both may be labelled General in their own place; a surface that shows them
+  side by side makes clear which is which, for example by showing the Pal's
+  default thread under the Pal's name. Neither is a separate container.
+- **A thread belongs to a topic, and the Pal is a separate dimension.**
+  Several Pals may take part in the same channel or thread. A shared
+  conversation keeps one thread record, as before, naming its continuity Pal
+  and the other participants; the messages exist once.
+
+What enters the history is defined there: in short, what humans write to
+participants and what Pals communicate to humans. Exchanges between Pals,
+drafts and tool activity are working records by default, referenced where
+retained. The scope rule above still applies: a Pal serving
+several relationship scopes has a separate default per scope, and each scope
+belongs to its own owner's history.
+
 ## Concurrent assignments and accountability
 
 A Pal may have **zero, one or many concurrent assignments**. There is no global
@@ -356,6 +402,20 @@ existing Pals. Instantiating a new member, recruiting an established Pal and
 engaging an independent specialist are different actions; a blueprint grants no
 mandate or confidential access. Collaboration descriptions can start as ordinary
 Markdown rather than another required schema.
+
+A **team** is a live group: people and Pals organized around a purpose, with
+dated membership. A **team package** is the reusable description from which a
+team is adopted: a description, roles as blueprints, skills, workflows and
+templates, with a manifest when it is passed on. The
+[team package](team-package-v0.1.md) document defines the package and its
+adoption. [Passing on a package](passing-on-a-package-v0.1.md) covers the
+origin and rights statements that travel with skills, the check for names and
+sensitive content, and the manifest. The [workflow definition](workflow-definition-v0.1.md)
+document defines how a process is written down. Together they are the concrete
+form of Staff in a Box.
+[Entourage in a Box](entourage-in-a-box-v0.1.md) describes the composition for
+a person; the composition for an entity is described with the entity
+information system it uses.
 
 ## Connection to Independent Agents, Free Agents and PAIX
 
@@ -526,6 +586,17 @@ Two delivery patterns fit:
 2. **App client.** A tab acts as a conversation client of an application backend
    that already delivers the definition per operation; the native execution stays
    in its own pane.
+
+Where the owner keeps a [unified communication history](unified-communication-history-v0.1.md),
+the same elements are views and clients of it: the group presents a Pal's
+participant view, a tab presents that Pal's participation in one channel or
+thread, and a pane hosts an execution that is referenced from the messages it
+produced. What the human writes to the Pal and what the Pal answers are
+messages in the history; the rest of the pane's output is a working record.
+The terminal session keeps its own log and identifiers and is connected
+through bindings. A workspace must be replaceable without loss of the
+history. Where the owner's history is kept is the owner's choice; the
+workspace is then one of its clients.
 
 See the [Herdr example](examples/herdr/README.md) and the
 [execution-binding example](examples/pal-execution-binding-v0.1.json). Herdr is a
