@@ -1,0 +1,67 @@
+# Working practices from first implementations
+
+DRAFT v0.1, 19 December 2026. Companion to [PAL](pal-v0.1.md), [Unified communication history](unified-communication-history-v0.1.md) and [Team package](team-package-v0.1.md). Practices that proved useful when Pals and teams were first run for real, written so they can be used with any tools. Nothing here is a required capability, schema or lifecycle. The part on learning is the youngest and is marked as such.
+
+## 1. A Pal keeps a short list of its current active work
+
+Each Pal keeps one short list of what it is actively working on: what it is, its state (doing, waiting for someone or something, paused), the next step, who asked, since when, and where the work lives.
+
+- The list is shown with the Pal's profile and is given to every new execution when it starts, so a new session knows what is open.
+- It is not part of the Pal's definition. The definition is stable and changes by revision; the list changes daily.
+- It is not a second task system. Finished work leaves the list, because it lives in the work's own record.
+- Read across all Pals, the lists show at once what is blocked and on whom.
+
+## 2. Each Pal keeps its own view of the one history, by period
+
+The communication history is one. A Pal's own view is a maintained perspective on it ([Unified communication history](unified-communication-history-v0.1.md), maintained perspectives), not a second history.
+
+- The Pal writes a short note per period from the messages it sent or received, through a stated lens: what it follows over time in its area of responsibility.
+- Periods roll up: day, week, month, quarter, year. **A higher level is written only from the level below it**, never from the messages again. This keeps the cost flat and makes each level a readable index of the one below.
+- The notes are shown as the History accordion of the PIOS master: each period shows its own note first and opens to the next level only; days are static and always visible.
+- The history owner's own summary of the same periods stays the view of the whole. A Pal's view is one reading, not a decision record.
+
+## 3. Learning: how a Pal gets better (early)
+
+A Pal should get better over time, and a new execution should start from the best version of the Pal so far instead of repeating old mistakes. First use suggests this shape:
+
+- **Tiers, to keep it short.** Observations sit in the period notes and fade unless they recur. Working lessons are a short capped list given to the Pal at every start. Core lessons are a handful at the top of the profile and need the owner's confirmation.
+- **Evidence.** A lesson names the message, task or incident it came from, and counts as learned only once it has been applied. Where possible the evidence is an exact quote that can be checked mechanically.
+- **Unlearning.** A new lesson can replace an old one; a lesson that no longer holds is retired with its reason. Each review asks both what was learned and what no longer holds.
+- **Alignment.** Before a lesson is adopted it is checked against the team's rules and principles and the owner's direction and goals, and says what it serves. A lesson that conflicts is raised as a question instead, because sometimes the rule is what should change, and that is the owner's call.
+- **The right home.** Most learnings are about how a kind of work is done and belong in the skill, where every Pal benefits. A lesson about the Pal's own judgement stays with the Pal. Lessons about one tool or model's quirks belong in operating notes, not in the Pal's identity, because the Pal outlasts its technology.
+- **Two kinds.** Craft lessons (how the role is done well anywhere) can travel with the Pal or a team package. Lessons specific to one owner or organization stay there.
+- **Nothing is forced.** A growth note is written only when something real happened. An agent asked how it improved will otherwise always find something.
+
+## 4. Landscape views: considered, prioritized, active
+
+Owners need to see the whole landscape of what could be done, not only what is being done. A landscape view is one table per area (products, channels, partners, services) in which every known item has a stage:
+
+- **Considered:** on the table, no decision. Anyone may add here.
+- **Prioritized:** chosen to be next. The owner moves an item here.
+- **Active:** being worked on or running. The team's accountable human moves an item here and sets the order of focus.
+- **Parked or decided against:** kept, so the reason is not lost.
+
+Useful additions: a marking separate from the stage for whether people outside can reach the item today (live, in testing, not listed), because the stage of the work and the state in the market are different things; what the next step waits for; links to the place itself; what goal the item serves; and the date the row was last checked. A row says "not checked" where that is the truth. From the same rows a one-screen focus view shows only what is active now, in order.
+
+## 5. Boundaries follow need
+
+Access, use and disclosure boundaries can be hard or soft ([Unified communication history](unified-communication-history-v0.1.md)). In practice hard boundaries are mostly needed between people. Between the Pals of one team a rule is usually enough, and a hard boundary around one Pal is created when there is a reason, for example when it holds the means to spend or to delete. Before removing a boundary, list what it protects.
+
+## 6. One organizing principle is worth stating
+
+A team benefits from one stated principle that every lesson and choice is checked against. An example from first use: *focus on progress*, where progress means progress towards the stated objectives and an improvement in the stated measures, and what counts is something that works and goes to use by the next person, the next team or outside.
+
+## 7. Changing a running environment
+
+Lessons from moving a set of running Pals to a simpler setup, which caused two short outages:
+
+1. Read how a service loads its configuration before editing the configuration.
+2. Remove a name from every place that refers to it before deleting what it names. A running service hides the break until its next restart.
+3. A check run by hand is not the real run. Let the scheduler run it and read its log.
+4. When removing something, search for every caller.
+5. A change that cannot be tested beforehand looks first and changes second, stops at the first failed check, and puts back what it changed.
+6. Never display a settings file that may hold a credential; read only the names of its fields.
+
+## Origin and rights
+
+Written at the direction of Valto Loikkanen from first implementations in December 2026, generalized for open use. Same licence as the rest of this repository.
