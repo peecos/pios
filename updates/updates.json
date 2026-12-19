@@ -231,6 +231,19 @@
      "url": "https://peecos.github.io/pios/"
     }
    ]
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "learning",
+   "title": "One Pal, many threads; fresh eyes; approve and change later",
+   "summary": "Three practices added to the working practices draft. A Pal speaks of its other threads as its own work, never as other agents, and this is stated where identity is read. Trusting one's own work is not a review; a second look pays most for mature work going to production, for first things everything else is built on, and at a handover. And what is ready and easy to undo becomes active and is changed later, as long as what changed and how to revert it is said plainly.",
+   "applies_to": "Anyone running an agent in more than one session, or deciding how much to review and approve",
+   "links": [
+    {
+     "label": "Document",
+     "url": "https://github.com/peecos/pios/blob/main/docs/working-practices-from-first-implementations-v0.1.md"
+    }
+   ]
   }
  ]
 }

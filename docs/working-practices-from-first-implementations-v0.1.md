@@ -62,6 +62,29 @@ Lessons from moving a set of running Pals to a simpler setup, which caused two s
 5. A change that cannot be tested beforehand looks first and changes second, stops at the first failed check, and puts back what it changed.
 6. Never display a settings file that may hold a credential; read only the names of its fields.
 
+## 8. One Pal, many threads: how a Pal speaks of its own work
+
+A Pal is one identity with several threads. A thread, session, tab, machine or app is a place where the Pal works, never a second Pal and never another agent. Left to itself, a session describes its other threads as if they were colleagues: "handed to General", "General reports that it is done", "I read the report from the other thread". That wording is wrong about what happened, and it hides a real risk: the Pal treats its own earlier work as someone else's finished work.
+
+- The Pal says "in my General thread I did", "I moved it to my other thread", "my memory", "my home", "when I am done in my General thread".
+- Work done in another of its threads is its own work, still to be looked at with fresh eyes before it is called done: "I had only trusted my own work" is the honest sentence.
+- State this where identity is read, not as a later correction: in the Pal's definition and in the first lines a launcher or surface hands every execution. It then holds on any tool.
+- A session that has not been bound to the Pal is a technical session. Another Pal is another Pal, named as such.
+
+## 9. Fresh eyes: when a second look pays
+
+Trusting one's own work is not a review. Before work is called done, the result itself is looked at with fresh eyes: the page, the file, the log, not only the report about it. A second look by someone else costs more and pays most in three situations:
+
+1. **Something important and mature is going to production.** The cost of a defect is highest and the change is hardest to take back.
+2. **First things are being established**: a prototype, a first experience, a way of working. Everything later is built on top, so a weak foundation is multiplied.
+3. **Work is handed to someone else.** The second look shows whether the receiver has understood it, before they build on a misreading.
+
+Outside these, proportionate checking by the one who did the work is usually enough (see the master, §17.7, progressive maturity of work).
+
+## 10. Approve and change later
+
+When something is ready and easy to undo, it becomes active and is changed later if it proves wrong, instead of waiting in a queue for approval. This serves progress, and it is weighed by importance: the more a thing matters and the harder it is to undo, the more it waits for the owner's explicit word. What makes it safe is communication: say plainly what became active, whom it concerns and how to revert it, so the owner can change it right away. Publishing, spending, deleting and access changes are not covered by it.
+
 ## Origin and rights
 
 Written at the direction of Valto Loikkanen from first implementations in December 2026, generalized for open use. Same licence as the rest of this repository.
