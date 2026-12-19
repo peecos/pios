@@ -218,6 +218,19 @@
      "url": "https://peecos.github.io/pios/"
     }
    ]
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "update",
+   "title": "Master §17.7: progressive maturity of work",
+   "summary": "How much planning, validation and assurance a piece of work needs depends on its intended use, its maturity and its real risk. Work is built in small increments that are fit for their declared use; verification is proportionate; shaping, producing, evaluating and accepting are distinct responsibilities; and work stops improving when its agreed outcome is met.",
+   "applies_to": "Anyone directing agents or teams that tend to over-build or over-check",
+   "links": [
+    {
+     "label": "Master, §17.7",
+     "url": "https://peecos.github.io/pios/"
+    }
+   ]
   }
  ]
 }
