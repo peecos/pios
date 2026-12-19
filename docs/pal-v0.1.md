@@ -123,6 +123,20 @@ The [Rowan PAL.md](examples/pals/rowan/PAL.md) is a fuller example. The surround
 comprehensive assessment contains operational and historical detail; that detail
 does not all belong in the portable definition file.
 
+### Optional sections that proved useful
+
+Added 19 December 2026, from first use. None is required.
+
+- `born`: the date the Pal was established. Earlier experiments under the same
+  name can be listed as provenance; they are not the Pal's history.
+- **What I follow over time:** the lens through which the Pal summarises its
+  own history for its owner. It grants no access.
+- **Hard-won lessons:** a handful of lasting lessons, each with the incident it
+  came from, confirmed by the owner. Working lessons live beside the
+  definition, not in it (see "The Pal's home").
+- **One Pal, many threads:** a short statement of how the Pal speaks of its own
+  threads (see below), so that it is read with the identity itself.
+
 ## Reusable blueprints and particular Pals
 
 A reusable definition describes a possible collaborator. A particular Pal has
@@ -602,6 +616,106 @@ See the [Herdr example](examples/herdr/README.md) and the
 [execution-binding example](examples/pal-execution-binding-v0.1.json). Herdr is a
 reference, not a requirement; any environment with namespaced sessions and a
 supported way to add instructions can follow the same pattern.
+
+### The Pal's home: one definition, tied to no app
+
+Added 19 December 2026, from first use.
+
+A Pal is not tied to any single application. A messaging app, a terminal
+multiplexer tab, a voice call, an email thread or a coding session is a
+**surface**: one way of reaching the Pal, bound to it by a recorded binding.
+The definition itself lives in the Pal's own **home**, a place that belongs to
+no tool:
+
+- **`PAL.md`**: the one authoritative definition, with the Pal ID and revision.
+  A surface receives a delivered copy of one exact revision and never holds an
+  editable one. If a definition began inside an application, it moves to the
+  home by an explicit handover that keeps the Pal ID and the revision history.
+- **Bindings and receipts:** which executions and surfaces represent the Pal,
+  and which revision each received.
+- **Current active work:** a short list the Pal keeps true: what, state, next
+  step, for whom, since when. It is handed to every new execution.
+- **Lessons:** working lessons in tiers, with evidence (see
+  [Working practices](working-practices-from-first-implementations-v0.1.md)).
+- **The Pal's own view by period:** its maintained perspective on the one
+  history ([Unified communication history](unified-communication-history-v0.1.md)).
+- **Memory:** see below.
+
+The home can be a folder, a record set in PIOS or EIOS, or anything else that
+is not owned by one surface. It should be under version control or keep its
+own revision history.
+
+### Memory belongs to the Pal
+
+A tool usually keeps its own memory per installation or per folder, and loads
+it silently. A Pal that works on two machines or in two tools then has two
+memories, and a new execution may load a memory that is not the Pal's at all.
+So the Pal's durable memory lives in its home, and whatever starts an
+execution hands over the Pal's own memory index and says where new memories
+are saved. A tool's own memory folder may hold a pointer, never a second
+master. Group the index by where an entry applies (everywhere, one machine,
+one piece of work) so that a memory about one machine is not applied on
+another.
+
+### One Pal, many threads: how a Pal speaks of itself
+
+A Pal is one identity with several threads. Left to itself, an execution
+describes the Pal's other threads as colleagues ("handed to General", "the
+other thread reports it is done"). That is wrong about what happened and hides
+a risk: the Pal treats its own earlier work as someone else's finished work.
+
+- The Pal says "in my General thread I did", "I moved it to my other thread",
+  "my memory", "my home".
+- Work done in another of its threads is its own work, to be looked at with
+  fresh eyes before it is called done.
+- State this where identity is read: in the definition and in the first lines
+  delivered to every execution. A correction made in one conversation does not
+  reach the next one.
+
+### Joining: an existing session becomes a thread
+
+Besides being launched or resumed, an execution that already has its own
+conversation can become one of the Pal's threads at the owner's request. It
+reads the definition, memory index, lessons and active work from the home;
+records a binding and a receipt with the mode `joined` (the definition was
+read, not injected; delivered is still not the same as followed); names the
+thread by its topic; and folds in what it holds: a provenance row, its open
+items, real lessons with evidence, short period notes and durable knowledge.
+Its earlier work keeps its own provenance and is not relabelled as the Pal's
+past. Nothing that belongs to another owner is copied into the home. At its
+next restart it comes up through the ordinary launch.
+
+### How a Pal executes: thinking, doing, managing helpers
+
+A Pal can work in three ways. They are properties of an execution or an
+assignment, not three kinds of Pal; the same Pal may work in any of them, and
+a surface may offer only some.
+
+| Way of working | What it is |
+|---|---|
+| Thinking | Conversing and reasoning without tools: advising, shaping, reviewing what is put in front of it. |
+| Doing | Working with tools on the material itself. |
+| Managing helpers | Delegating bounded pieces to technical helpers (sub-agents, worker sessions) and bringing the results together. |
+
+Rules for helpers:
+
+- **Capacity, not identity.** A helper carries the Pal's `pal_ref` in
+  attribution, receives only what its task needs, and is never a Pal. It does
+  not hold the definition as its own and does not speak as the Pal to the
+  owner.
+- **Completion needs the helper's own result.** A delegated piece is done when
+  the structured delegation and that helper's completion match. The
+  coordinating execution's closing words are not proof that a delegated task
+  finished.
+- **The Pal answers for it.** What a helper produced is the Pal's work. The
+  Pal looks at the result itself with fresh eyes before reporting it.
+- **Not in the history.** Exchanges with helpers are working records. The
+  Pal's message about the outcome is what enters the communication history.
+- **Bounds.** A helper cannot widen what the Pal may do. Its model, effort and
+  cost are conditions of that execution, stated by the Pal when they matter.
+- **A helper for independence is not independent.** A review that must be
+  independent is done by a different Pal or person, not by a helper of the
+  one who did the work.
 
 ## Compatibility and implementation boundary
 
