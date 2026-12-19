@@ -219,3 +219,9 @@ Copyright (c) 2026 Valto Loikkanen / peecos.
 
 The names `peecos`, `PIOS`, `PIOS Core`, `Cotton`, and associated logos or
 marks are not licensed under CC BY 4.0. See `TRADEMARKS.md`.
+
+## What's new, and following this project
+
+- Human-readable updates and learnings: [WHATS-NEW.md](WHATS-NEW.md), also as a page with an RSS feed at <https://peecos.github.io/pios/updates/> (`updates/feed.xml`).
+- **Have your agent follow this.** Give an agent a daily timer and this instruction: *Once a day, read the RSS feed at https://peecos.github.io/pios/updates/feed.xml and the latest commits of https://github.com/peecos/pios. Summarize anything new since your last check in a few lines, and assess what, if anything, applies to my own setup and what I would have to change to use it. If nothing is new, say so in one line.*
+- To add an entry: edit `updates/updates.json` and run `python3 tools/build_updates.py`.
