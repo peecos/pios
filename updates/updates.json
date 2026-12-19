@@ -244,6 +244,19 @@
      "url": "https://github.com/peecos/pios/blob/main/docs/working-practices-from-first-implementations-v0.1.md"
     }
    ]
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "update",
+   "title": "PAL: the Pal's home, memory, one Pal many threads, joining, and helpers",
+   "summary": "The Pal document gains what first use showed was missing. A Pal is tied to no app: its one definition lives in its own home, with bindings, active work, lessons, its own view by period and its memory; every app is a surface with a delivered copy. A Pal's memory belongs to the Pal, not to a tool. A Pal speaks of its threads as its own work. An existing session can join as a thread. And a Pal works in three ways, thinking, doing and managing helpers, with rules for helpers: capacity not identity, completion proven by the helper's own result, and the Pal answering for it.",
+   "applies_to": "Anyone giving an agent a lasting identity across tools, machines or sub-agents",
+   "links": [
+    {
+     "label": "PAL",
+     "url": "https://github.com/peecos/pios/blob/main/docs/pal-v0.1.md"
+    }
+   ]
   }
  ]
 }
