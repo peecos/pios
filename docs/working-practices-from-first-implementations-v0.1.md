@@ -1,6 +1,6 @@
 # Working practices from first implementations
 
-DRAFT v0.1, 19 December 2026. Companion to [PAL](pal-v0.1.md), [Unified communication history](unified-communication-history-v0.1.md) and [Team package](team-package-v0.1.md). Practices that proved useful when Pals and teams were first run for real, written so they can be used with any tools. Nothing here is a required capability, schema or lifecycle. The part on learning is the youngest and is marked as such.
+DRAFT v0.1, 19 December 2026; section 11 and item 7 of section 7 added 20 December 2026. Companion to [PAL](pal-v0.1.md), [Unified communication history](unified-communication-history-v0.1.md) and [Team package](team-package-v0.1.md). Practices that proved useful when Pals and teams were first run for real, written so they can be used with any tools. Nothing here is a required capability, schema or lifecycle. The part on learning is the youngest and is marked as such.
 
 ## 1. A Pal keeps a short list of its current active work
 
@@ -61,6 +61,7 @@ Lessons from moving a set of running Pals to a simpler setup, which caused two s
 4. When removing something, search for every caller.
 5. A change that cannot be tested beforehand looks first and changes second, stops at the first failed check, and puts back what it changed.
 6. Never display a settings file that may hold a credential; read only the names of its fields.
+7. A hook or scheduled job is proven only by its own effect appearing after the tool or scheduler fired it, with nothing run by hand in between. A recorder that was run by hand "to catch up" hid for a day that its hook did nothing: the hook reported no error, and three separate faults sat behind each other (no input reached the program, the newest message was never closed, the log was read a moment too early).
 
 ## 8. One Pal, many threads: how a Pal speaks of its own work
 
@@ -84,6 +85,30 @@ Outside these, proportionate checking by the one who did the work is usually eno
 ## 10. Approve and change later
 
 When something is ready and easy to undo, it becomes active and is changed later if it proves wrong, instead of waiting in a queue for approval. This serves progress, and it is weighed by importance: the more a thing matters and the harder it is to undo, the more it waits for the owner's explicit word. What makes it safe is communication: say plainly what became active, whom it concerns and how to revert it, so the owner can change it right away. Publishing, spending, deleting and access changes are not covered by it.
+
+## 11. Restarting a thread's session
+
+A thread lasts; the session behind it does not. It fills up, is summarized, and then starts to miss what was said earlier; its mistakes become the kind a full session makes. Restarting it fresh should be an ordinary act, done by the Pal's own decision and the same way every time, so that it can be improved. Learned at the first restart of a month-long thread, where the fresh session found fifteen things that had been true only in the old conversation.
+
+**The measure is one question, asked of the fresh session before it does anything else: can I continue this thread from the Pal's home alone, and what is missing?** Anything it has to guess or cannot find is a gap. Every gap is a defect of the procedure or of what the Pal keeps in its home, never of the new session. The home is fixed first, then the procedure, so the same gap cannot recur. A restart with no gaps is the standard.
+
+Before the restart, in the session that is ending:
+
+1. Finish or park what is in flight.
+2. The active work list is complete and true, and says how far the work in progress has got. A promise or an open item for the owner goes into it when it is made, not at the end; before a restart, read back for what never reached it (a credential shown by mistake and not replaced, a message not answered, a temporary setting still on).
+3. What mattered and was never said to the owner is said in the thread or written into the home. What was said is already in the communication history and is not written again: the fresh session starts from the history filtered by Pal and thread (the last messages verbatim, the Pal's own period notes above them), not from a hand-written handoff.
+4. The copies of the Pal's skills and rules are the same on every machine the thread uses. A fresh session is handed whatever copy exists at the second it starts.
+
+The restart itself:
+
+5. **Keep the old session open until the fresh one has answered the question.** What is missing can then still be asked of it. Closing first turns every gap into a search.
+6. Where a launcher exists, it starts the fresh session and hands over the definition, active work, lessons and the thread's context. Where it does not, the fresh session joins from a prepared text kept with the Pal, not written anew each time; every command in that text has been run once.
+7. The fresh session records itself as the thread's current execution and gives the old one its end date. The old session is ended, not deleted; its work keeps its own provenance.
+8. The fresh session checks that the thread is still being recorded: its first answer must appear in the communication history by itself. Look before running anything by hand (see section 7, item 7).
+
+**A restart must not wait for the owner.** Some steps only the owner can take: trusting a folder for a tool, signing in to a connector, administrator rights, a network rule. They are taken once, when the Pal's home is set up on a machine, and written down with the home. A Pal does not answer such a question for the owner in a running terminal; what removes the dependency is deciding it once. A change that will make a tool ask again (a new hook, a new connector) is announced beforehand and made while the owner is present.
+
+A restart is not a way to drop what is inconvenient, not a new Pal and not a reason to relabel the past. The fresh session is the same Pal in the same thread.
 
 ## Origin and rights
 
