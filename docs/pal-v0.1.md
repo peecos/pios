@@ -565,6 +565,32 @@ so a wrong or missing binding is visible immediately.
 
 The identification is a display and a receipt, not an authorization.
 
+### A short role title after the name
+
+When a person works with several Pals, a first name alone takes time to learn.
+An environment can show one short role title after the name wherever the name is
+displayed: `Rowan - Research`, `Mira - EA`, `Tom - Ops`.
+
+- **What it is for:** recognising a Pal at a glance and remembering who does what.
+  It matters most in the first weeks and whenever a new Pal joins.
+- **How to choose it:** the shortest commonly known word or acronym that says
+  accurately what the Pal does. One word or one acronym, so it fits in a tab, a
+  group name and a header line.
+- **The pattern is flexible.** The titles need not share a form. `Ops`, `Infra`,
+  `EA`, `Films` and `Finance` can stand side by side. Weigh length against how
+  descriptive and accurate the word is, one Pal at a time; a familiar acronym
+  beats a longer exact title, and a plain word beats an acronym few people know.
+- **Where it shows:** group and tab names, team pages and menus, and the opening
+  header line: `Rowan - Research › Interview plan · host-b · rev 4 (3f2a9c1)`.
+- **What it is not:** it is not part of the name and not an identity key. The Pal
+  is still addressed and written about by first name. The title is display only:
+  it grants nothing, it can change when the role changes, and the Pal ID stays the
+  same. A tool that finds a Pal by a displayed label should match the name at
+  its start, so adding or changing the title does not break it.
+
+This is a display convention, kept wherever the environment keeps its list of
+Pals. It adds no required field to the Pal definition.
+
 ### Own work across threads and hosts
 
 An execution treats the same Pal's other threads, assignments and open

@@ -8,6 +8,19 @@
   {
    "date": "2026-12-20",
    "kind": "learning",
+   "title": "A short role title after a Pal's first name",
+   "summary": "PAL, new subsection under Executions: with several Pals, a first name alone takes time to learn, so an environment can show one short role title after it wherever the name is displayed, such as \"Mira - EA\" or \"Tom - Ops\". Choose the shortest commonly known word or acronym that is accurate; the pattern is flexible and the titles need not share a form. It is display only: not part of the name, not an identity key, and it grants nothing.",
+   "applies_to": "Anyone working with more than a few Pals or named agents",
+   "links": [
+    {
+     "label": "Document",
+     "url": "https://github.com/peecos/pios/blob/main/docs/pal-v0.1.md"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "learning",
    "title": "Restarting a thread's session, and proving a hook by its effect",
    "summary": "Working practices, new section 11: a thread lasts and its session does not, so a restart is handled the same way every time. The measure is the fresh session's first question, whether it can continue from the Pal's home alone and what is missing; every gap is a defect of the procedure or the home. Keep the old session open until that is answered, take owner-only steps once at setup, and check that the thread is still recorded. Section 7 gains one item: a hook or scheduled job is proven only by its own effect, with nothing run by hand in between.",
    "applies_to": "Anyone running long-lived Pals or agents whose sessions fill up",
