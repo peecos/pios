@@ -324,6 +324,11 @@ actual delegated authority. Representation alone does not establish a parent,
 subordinate relationship or reporting hierarchy. Record delegation only where it
 actually occurred, with the mandate, parent, work scope and actual actor.
 
+Moving the whole responsibility for a thread, or for all of a Pal's work, to
+another Pal is a **handover**, not delegation: the receiving Pal answers for the
+work from then on, identity and lessons stay where they are, and access is
+granted anew by the owner. See [PAL adoption practices](pal-adoption-practices-v0.1.md).
+
 The earlier [thread companion](agent-thread-v0.1.md) retains the detailed
 continuity rules for native bindings, branching, pinning and recovery. Its
 legacy `agent_ref` corresponds to `pal_ref`, and `title` to `thread_name`.
@@ -710,6 +715,11 @@ items, real lessons with evidence, short period notes and durable knowledge.
 Its earlier work keeps its own provenance and is not relabelled as the Pal's
 past. Nothing that belongs to another owner is copied into the home. At its
 next restart it comes up through the ordinary launch.
+
+The steps, the prompts to paste and what first use taught are in
+[PAL adoption practices](pal-adoption-practices-v0.1.md), together with handing
+over a thread or a whole Pal to another Pal and collecting earlier conversations
+into the history.
 
 ### How a Pal executes: thinking, doing, managing helpers
 

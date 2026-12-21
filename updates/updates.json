@@ -6,6 +6,19 @@
  "follow_prompt": "Once a day, read the RSS feed at https://peecos.github.io/pios/updates/feed.xml and the latest commits of https://github.com/peecos/pios. Summarize anything new since your last check in a few lines, and assess what, if anything, applies to my own setup and what I would have to change to use it. If nothing is new, say so in one line.",
  "entries": [
   {
+   "date": "2026-12-21",
+   "kind": "learning",
+   "title": "PAL adoption practices: joining, handing over, collecting earlier history",
+   "summary": "New draft companion to PAL for set-ups that start from ordinary agent sessions. Joining: how an existing or a fresh session becomes one of a Pal's threads, with prompt templates and what first use taught (a placeholder left in a prompt is followed literally; prove recording by its effect). Handing over: moving the whole responsibility for a thread or a whole Pal to another Pal, as distinct from delegation; identity, lessons and authority do not move. Collecting earlier history: staging, mechanical extraction, mapping per message as unconfirmed inference, an independent recount, the owner's look, then the merge. It also says why each practice is kept as a versioned skill and not only as a document. Handing over is not yet used in practice; the history collection has run once as a sample.",
+   "applies_to": "Anyone moving from separate agent sessions to Pals, or reorganizing work between Pals",
+   "links": [
+    {
+     "label": "Document",
+     "url": "https://github.com/peecos/pios/blob/main/docs/pal-adoption-practices-v0.1.md"
+    }
+   ]
+  },
+  {
    "date": "2026-12-20",
    "kind": "learning",
    "title": "A short role title after a Pal's first name",
