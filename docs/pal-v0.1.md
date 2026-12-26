@@ -13,6 +13,13 @@ separates a *team* from a *team package*, and links the
 and [Entourage in a Box](entourage-in-a-box-v0.1.md) documents. No identifier, field or
 existing rule is removed.
 
+**Draft amendment, 26 December 2026 (for owner review; not adopted):** adds
+[Messages between lasting identities](#messages-between-lasting-identities):
+which exchanges are messages and belong in the communication history, the kind
+every message carries, and that a message between Pals carries no authority.
+It replaces the earlier default that exchanges between Pals stay out of the
+history; work inside one identity stays out as before.
+
 **A Pal is a persistent, portable, human-facing AI identity that can be represented by
 one or more technical agents, across multiple threads, sessions, models,
 runtimes and machines. Humans interact with Pals. Pals operate through agents.**
@@ -363,12 +370,62 @@ Two points need care:
   conversation keeps one thread record, as before, naming its continuity Pal
   and the other participants; the messages exist once.
 
-What enters the history is defined there: in short, what humans write to
-participants and what Pals communicate to humans. Exchanges between Pals,
-drafts and tool activity are working records by default, referenced where
+What enters the history is defined there: in short, messages between lasting
+identities, each with its kind (see the next section). Work inside one
+identity, drafts and tool activity are working records, referenced where
 retained. The scope rule above still applies: a Pal serving
 several relationship scopes has a separate default per scope, and each scope
 belongs to its own owner's history.
+
+### Messages between lasting identities
+
+Whether an exchange is a message, and so belongs in the communication history,
+follows from who is on each side of it, not from the tool it passed through.
+
+1. **A message is what passes between two lasting identities.** A lasting
+   identity is a human or a Pal; the owner is the usual human. A message has a
+   sender and a receiver, and each is one of them. Messages belong in the
+   communication history.
+2. **Execution inside one identity is never a message.** Helpers and
+   sub-agents, tool calls, working steps and a session's internal prompts are
+   how one identity does its work. They stay working records, which a message
+   may reference.
+3. **Every message has a kind:** human to Pal, Pal to human, Pal to Pal, a Pal
+   to itself from another of its threads, or automatic. An automatic message
+   is sent by a service, a routine or a timer; it is recorded as such and
+   never as a person's words. A Pal's notice stays that Pal's message, marked
+   as a notice.
+4. **A message between Pals carries no authority of its own.** It is never the
+   owner's words, and it is not delegation unless delegated authority actually
+   exists. An owner's go that one Pal passes on to another counts only as far
+   as it quotes the owner and the passing-on is verified, for example against
+   the owner's own message in the history.
+5. **Views default to the owner's own exchanges.** Messages between Pals, and
+   from a Pal to itself, are shown by filter. Any count or measure built on
+   messages says which kinds it counts.
+6. **A message between Pals keeps the audience of the thread it came from.**
+   It carries that thread's boundary references; passing something on does not
+   widen who may see it.
+7. **The sender is established by the channel, not by the message's own first
+   line**, wherever the implementation can do so. Where it cannot, the message
+   is recorded with what is actually known about its sender.
+
+Why, from two implementations in December 2026:
+
+- In one, Pals wrote to each other through the same route as the people they
+  work for, and those messages had been recorded under a person's name. In a
+  sample, well over half of the messages counted as one person's were Pal to
+  Pal, and a report built on that count drew a wrong conclusion.
+- In the same one, every piece of work found stalled on one day sat between
+  two Pals: a request that one Pal believed another held. With these messages
+  in the history, who asked whom, and whether it was answered, is read and not
+  reconstructed.
+- In the other, messages between Pals were left out on purpose, as this
+  document then said. A Pal's note of its day therefore missed everything
+  another Pal had asked of it.
+
+At the time of writing one implementation records messages between Pals with
+their kind and has tested it; neither has long use of it yet.
 
 ## Concurrent assignments and accountability
 
@@ -636,8 +693,9 @@ Where the owner keeps a [unified communication history](unified-communication-hi
 the same elements are views and clients of it: the group presents a Pal's
 participant view, a tab presents that Pal's participation in one channel or
 thread, and a pane hosts an execution that is referenced from the messages it
-produced. What the human writes to the Pal and what the Pal answers are
-messages in the history; the rest of the pane's output is a working record.
+produced. What the human or another Pal writes to the Pal, and what the Pal
+answers, are messages in the history; the rest of the pane's output is a
+working record.
 The terminal session keeps its own log and identifiers and is connected
 through bindings. A workspace must be replaceable without loss of the
 history. Where the owner's history is kept is the owner's choice; the
@@ -745,8 +803,10 @@ Rules for helpers:
   finished.
 - **The Pal answers for it.** What a helper produced is the Pal's work. The
   Pal looks at the result itself with fresh eyes before reporting it.
-- **Not in the history.** Exchanges with helpers are working records. The
-  Pal's message about the outcome is what enters the communication history.
+- **Not in the history.** Exchanges with helpers are working records, because
+  a helper is execution inside the Pal and not another identity (see
+  [Messages between lasting identities](#messages-between-lasting-identities)).
+  The Pal's message about the outcome is what enters the communication history.
 - **Bounds.** A helper cannot widen what the Pal may do. Its model, effort and
   cost are conditions of that execution, stated by the Pal when they matter.
 - **A helper for independence is not independent.** A review that must be

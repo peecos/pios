@@ -6,6 +6,23 @@
  "follow_prompt": "Once a day, read the RSS feed at https://peecos.github.io/pios/updates/feed.xml and the latest commits of https://github.com/peecos/pios. Summarize anything new since your last check in a few lines, and assess what, if anything, applies to my own setup and what I would have to change to use it. If nothing is new, say so in one line.",
  "entries": [
   {
+   "date": "2026-12-26",
+   "kind": "update",
+   "title": "PAL: which messages belong in the communication history",
+   "summary": "PAL gains a rule on messages between lasting identities. A message is what passes between two lasting identities, a human or a Pal, and belongs in the communication history. Execution inside one identity, such as helpers, sub-agents and tool calls, is never a message. Every message has a kind: human to Pal, Pal to human, Pal to Pal, a Pal to itself from another of its threads, or automatic. A message between Pals carries no authority of its own and is never the owner's words; views show the owner's own exchanges by default and messages between Pals by filter; counts say which kinds they count; the sender is established by the channel. This replaces the earlier default that exchanges between Pals stay out of the history: in first use, messages between Pals had been counted as a person's, and work stalled between two Pals could not be seen. The Unified Communication History, Agent Thread and PAL adoption practices documents are brought in line.",
+   "applies_to": "Anyone whose Pals or named agents write to each other, or who measures anything by counting messages",
+   "links": [
+    {
+     "label": "PAL",
+     "url": "https://github.com/peecos/pios/blob/main/docs/pal-v0.1.md#messages-between-lasting-identities"
+    },
+    {
+     "label": "Unified communication history",
+     "url": "https://github.com/peecos/pios/blob/main/docs/unified-communication-history-v0.1.md"
+    }
+   ]
+  },
+  {
    "date": "2026-12-21",
    "kind": "learning",
    "title": "PAL adoption practices: joining, handing over, collecting earlier history",
