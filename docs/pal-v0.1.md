@@ -390,8 +390,8 @@ follows from who is on each side of it, not from the tool it passed through.
    sub-agents, tool calls, working steps and a session's internal prompts are
    how one identity does its work. They stay working records, which a message
    may reference.
-3. **Every message has a kind:** human to Pal, Pal to human, Pal to Pal, a Pal
-   to itself from another of its threads, or automatic. An automatic message
+3. **Every message has a kind:** human to Pal, Pal to human, between humans,
+   Pal to Pal, a Pal to itself from another of its threads, or automatic. An automatic message
    is sent by a service, a routine or a timer; it is recorded as such and
    never as a person's words. A Pal's notice stays that Pal's message, marked
    as a notice.
