@@ -192,9 +192,11 @@ Consequences:
   placed as channels, or as threads under a channel with an anchor, when an
   owner adopts the unified history. Placement is an explicit decision; thread
   identities do not change.
-- **Content.** Only human-facing communication belongs to the history. A
-  thread record may still reference work, outcomes and executions; these keep
-  their own homes.
+- **Content.** Only messages between lasting identities belong to the
+  history: human-facing communication and, shown by filter, messages between
+  Pals (see [PAL](pal-v0.1.md#messages-between-lasting-identities)). Execution
+  inside one identity does not. A thread record may still reference work,
+  outcomes and executions; these keep their own homes.
 - **Several surfaces.** A message shown on several surfaces is one message.
   A surface that keeps its own copy records the binding to it.
 - **Pinning and archiving** stay viewer and navigation state, as above.

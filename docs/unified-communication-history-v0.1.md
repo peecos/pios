@@ -6,6 +6,11 @@ or storage technology. It can be used with [PAL](pal-v0.1.md) alone, with PIOS
 for a person, or with an entity information system for an organization. It adds
 no mandatory Core API, service or compatibility level.
 
+**Draft amendment, 26 December 2026 (for owner review; not adopted):** messages
+between Pals enter the history, each with its kind, and are shown by filter.
+Until then this document left them out by default. Work inside one identity
+stays out. See "What enters the history".
+
 This is the foundation document of a small set. Read it first. Where another
 document in the set restates a rule from here, this text governs.
 
@@ -95,14 +100,26 @@ The history records **communication, not computation**.
 | What a human wrote to another participant | In the history. |
 | What a Pal communicated to a human: replies, proactive notices, reports | In the history, whether or not the human has read it. |
 | Delivered documents and other artifacts | The delivery is in the history, with a reference to the artifact. |
-| Exchanges between Pals, delegation, drafts, tool calls, working context, session logs | Not in the history by default. Kept as separate working records, at their own level of detail, for as long as they are retained. |
+| What one Pal sent to another Pal, or to itself from another of its threads | In the history, with its kind. Shown by filter, not in the default view. |
+| Work inside one identity: helpers and sub-agents, drafts, tool calls, working context, session logs | Not in the history. Kept as separate working records, at their own level of detail, for as long as they are retained. |
 | The sessions that produced a message | Referenced from the message, so retained evidence can be found. |
 
-The test is whether the content was communication visible to humans. A
-human's private notes, or instructions typed into a technical tool that is not
-a participant, are not messages. Exchanges between Pals stay out by default;
-a history owner may choose, as a setting, to include those that are shown to
-humans in a conversation.
+The test is whether the content passed between two lasting identities, each a
+human or a Pal. A human's private notes, or instructions typed into a
+technical tool that is not a participant, are not messages. Neither is
+anything inside one identity's own work: helpers and sub-agents, tool calls
+and a session's internal prompts are how that identity works, whatever they
+are called.
+
+Every message has a kind: human to Pal, Pal to human, between humans, Pal to
+Pal, a Pal to itself from another of its threads, or automatic (sent by a
+service, a routine or a timer, and never recorded as a person's words). Views
+show the owner's own exchanges by default; messages between Pals are there by
+filter, and any count or measure built on messages says which kinds it
+counts. A message between Pals is never the owner's words and carries no
+authority of its own, and it keeps the audience of the thread it came from.
+[PAL](pal-v0.1.md#messages-between-lasting-identities) gives the rule in full,
+with what first use showed.
 
 Two points from first use. A message is recorded with what is actually known
 about it: when the sender cannot be determined, the message says so, and the
@@ -226,7 +243,7 @@ continuously up to date is a deliberate choice, guided by **permanence**:
 | Perspective | Default |
 |---|---|
 | The owner (the person, or the entity) | Always maintained. |
-| Each active Pal | Maintained from its own human-facing communication, through the lens of its role. Paused when inactive. |
+| Each active Pal | Maintained from its own communication, including messages between it and other Pals, through the lens of its role. Paused when inactive. |
 | Long-lived teams, products or functions | Maintained only where a distinct continuing purpose warrants it. |
 | Projects and goals | For their lifetime, or on demand. |
 | Individual humans inside an entity | On demand. A person's own lasting perspective belongs to that person's own history. |
@@ -319,8 +336,10 @@ A deployment can be checked against the model by asking:
 2. Do channels and threads select messages rather than contain them? Does each
    thread have an anchor that is an existing message?
 3. Are participants identified independently of applications and sessions?
-4. Does only human-facing communication enter the history, with sessions
-   referenced rather than embedded?
+4. Does only communication between lasting identities enter the history, each
+   message with its kind, with sessions referenced rather than embedded and
+   the work inside one identity left out? Does the default view show the
+   owner's own exchanges, with messages between Pals by filter?
 5. Does each connected tool have bindings to the connection points, and can it
    be removed without loss of history?
 6. Are access, use and disclosure decided separately, and does a derived
