@@ -20,6 +20,10 @@ every message carries, and that a message between Pals carries no authority.
 It replaces the earlier default that exchanges between Pals stay out of the
 history; work inside one identity stays out as before.
 
+PAL has its own site, written for a reader who starts from PAL and not from PIOS:
+[valto.github.io/pal](https://valto.github.io/pal/), with the specification in short form, how a
+Pal learns, working practices and a starting kit. This document remains the full text.
+
 **A Pal is a persistent, portable, human-facing AI identity that can be represented by
 one or more technical agents, across multiple threads, sessions, models,
 runtimes and machines. Humans interact with Pals. Pals operate through agents.**
